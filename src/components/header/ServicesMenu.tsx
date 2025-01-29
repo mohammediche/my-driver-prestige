@@ -1,11 +1,11 @@
-import { ServicesMenuItems } from "@/const";
+import { ServicesCards } from "@/const";
 
 
 export const ServicesMenu = () => {
 
     return (
         <div className="w-[800px] mt-2 bg-white rounded-lg shadow-lg p-6 grid grid-cols-3 gap-6">
-            {ServicesMenuItems.map((item, index) => (
+            {ServicesCards.map((item, index) => (
                 <div
                     key={index}
                     className="flex items-start space-x-3 cursor-pointer hover:bg-gray-50 p-2 rounded-lg"
@@ -15,7 +15,7 @@ export const ServicesMenu = () => {
                     </div>
                     <div>
                         <h3 className="font-medium">{item?.title}</h3>
-                        <p className="text-sm text-gray-500">{item?.description}</p>
+                        <p className="text-sm text-gray-500">{item?.miniDescription}</p>
                     </div>
                 </div>
             ))}

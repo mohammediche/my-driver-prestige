@@ -1,6 +1,7 @@
 // import MainForm from "@/components/MainForm/MainForm";
 // import CustomServiceForm from "@/components/customServiceForm/CustomServiceForm";
 // import DriverForm from "@/components/driverForm/DriverForm";
+import { Services } from "@/components/Services/Services";
 import { About } from "@/components/about/About";
 import { Header } from "@/components/header/Header";
 import { Hero } from "@/components/hero/Hero";
@@ -18,6 +19,7 @@ const Home = () => {
             <Header />
             <Hero />
             <About />
+            <Services />
         </div>
     )
 

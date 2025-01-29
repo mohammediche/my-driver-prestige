@@ -11,7 +11,7 @@ export const Hero = () => {
         }}
       >
         <div className="absolute inset-0 bg-black bg-opacity-50" />
-        <div className="relative h-full max-w-7xl mx-auto px-4 flex flex-col justify-center">
+        <div className="relative h-full max-w-7xl mx-auto px-6 flex flex-col justify-center">
           <h1 className="text-white text-4xl md:text-6xl font-bold mb-8">
             ROULEZ UNIQUE, ROULEZ AVEC
             <br />
