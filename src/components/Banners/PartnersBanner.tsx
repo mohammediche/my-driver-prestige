@@ -34,7 +34,7 @@ const PartnersBanner = () => {
                     <h3 className="text-4xl font-bold text-white mb-4">
                         Nos partenaires
                     </h3>
-                    <div className="h-1 w-32 bg-[#C8FF65] mx-auto"></div>
+                    <div className="h-1 w-32 bg-[#D8FF91] mx-auto"></div>
                 </div>
                 <div className="flex justify-center gap-8 items-center">
                     {

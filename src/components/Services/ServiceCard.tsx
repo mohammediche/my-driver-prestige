@@ -33,7 +33,7 @@ export const ServiceCard = ({
                     {title}
                 </h3>
                 <button
-                    className="w-full py-2 px-4 rounded-full flex items-center justify-center gap-2 text-sm border border-black hover:bg-[#C8FF65] hover:border-[#C8FF65]"
+                    className="w-full py-2 px-4 rounded-full flex items-center justify-center gap-2 text-sm border border-black hover:bg-[#D8FF91] hover:border-[#D8FF91]"
                     onClick={() => handleRedirect(id)}
                 >
                     Découvrir
