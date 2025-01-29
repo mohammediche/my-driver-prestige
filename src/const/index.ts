@@ -1,1 +1,1 @@
-export * from './services-menu-items';
+export * from './services-cards';

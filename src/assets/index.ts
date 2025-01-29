@@ -1,0 +1,10 @@
+export { default as LogoMyDriverPrestige } from "./images/logo-my-driver-prestige.svg";
+export { default as BgHero } from "./images/bg-hero.png";
+export { default as About } from "./images/about.png";
+export { default as TrajetPerso } from "./images/trajet_personnalisé.jpeg";
+export { default as Excursion } from "./images/img_excursion.jpg";
+export { default as Evenement } from "./images/img_evenement.jpg";
+export { default as Transfert } from "./images/img_transfert.jpg";
+export { default as ParcAttraction } from "./images/parc-attraction.jpg";
+export { default as Scolaire } from "./images/scolaire.jpg";
+export { default as PartenariatEntreprise } from "./images/partenariat-entreprise.jpg";

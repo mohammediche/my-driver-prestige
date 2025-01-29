@@ -4,7 +4,7 @@ import {
   X,
 } from "lucide-react";
 import { ServicesMenu } from "./ServicesMenu";
-import { ServicesMenuItems } from "@/const";
+import { ServicesCards } from "@/const";
 import Logo from "../../assets/images/logo-my-driver-prestige.svg";
 
 export const Header = () => {
@@ -55,7 +55,7 @@ export const Header = () => {
               {isOpen && (
                 <div
                   className="absolute top-full -translate-x-1/3 z-10"
-                  style={{ left: '-100px' }}
+                  style={{ left: '-130px' }}
                   onMouseLeave={() => setIsOpen(false)}
                 >
                   <ServicesMenu />
@@ -115,7 +115,7 @@ export const Header = () => {
               </button>
               {isOpen && (
                 <div className="pl-4">
-                  {ServicesMenuItems.map((item, index) => (
+                  {ServicesCards.map((item, index) => (
                     <div
                       key={index}
                       className="flex items-center space-x-2 px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
