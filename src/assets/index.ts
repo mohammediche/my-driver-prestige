@@ -10,3 +10,4 @@ export { default as Scolaire } from "./images/scolaire.jpg";
 export { default as PartenariatEntreprise } from "./images/partenariat-entreprise.jpg";
 export { default as ShakeHands } from "./images/shake-hands.jpg";
 export { default as SerenityGuard } from "./images/serenity-guard.png";
+export { default as Bg } from "./images/bg.jpg";
