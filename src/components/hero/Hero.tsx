@@ -1,0 +1,35 @@
+import BgHero from "../../assets/images/bg-hero.png";
+export const Hero = () => {
+  return (
+    <div className="relative w-full h-screen bg-black">
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            `url(${BgHero})`,
+          backgroundPosition: "center 40%",
+        }}
+      >
+        <div className="absolute inset-0 bg-black bg-opacity-50" />
+        <div className="relative h-full max-w-7xl mx-auto px-4 flex flex-col justify-center">
+          <h1 className="text-white text-4xl md:text-6xl font-bold mb-8">
+            ROULEZ UNIQUE, ROULEZ AVEC
+            <br />
+            MY DRIVER PRESTIGE
+          </h1>
+          <p className="text-white text-base md:text-lg max-w-3xl">
+            Nous vous offrons bien plus qu'un simple trajet. Que vous
+            choisissiez un véhicule hybride pour vos besoins quotidiens ou une
+            prestation premium pour un événement exceptionnel, l'équipe s'engage
+            à rendre chaque voyage unique grâce à un service rigoureux et une
+            attention à tous les détails.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+
+
