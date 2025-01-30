@@ -4,7 +4,7 @@ import { Bg } from "@/assets";
 
 const OurValues = () => {
     return (
-        <div className="relative py-24 px-4 overflow-hidden">
+        <div className="relative py-24 px-4 overflow-hidden bg-white">
             <div className="absolute inset-0">
                 <div
                     className="absolute inset-0 opacity-[0.5]"

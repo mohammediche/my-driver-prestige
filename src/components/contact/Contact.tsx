@@ -2,7 +2,7 @@ import { ParisView } from "@/assets/";
 import CustomServiceForm from "../customServiceForm/CustomServiceForm";
 export const Contact = () => {
     return (
-        <section className="w-full bg-black py-20">
+        <section className="w-full py-20">
             <div className="text-center mb-12">
                 <h3 className="text-4xl font-bold text-white mb-4">
                     Contactez-nous

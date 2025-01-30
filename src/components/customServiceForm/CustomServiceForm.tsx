@@ -16,7 +16,7 @@ const CustomServiceForm = () => {
     };
 
     return (
-        <div className="w-full max-w-lg mx-auto bg-[#0d0d0d] rounded-xl p-8">
+        <div className="w-full max-w-lg mx-auto rounded-xl">
             <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-4">
                 <div className="relative">
                     <select
