@@ -15,7 +15,7 @@ import {
     ParcAttraction,
     Scolaire,
     PartenariatEntreprise,
-} from "../assets/index";
+} from "@/assets";
 
 export const ServicesCards = [
     {

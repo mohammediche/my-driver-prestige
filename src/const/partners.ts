@@ -1,4 +1,4 @@
-import { SerenityGuard } from "../assets/index";
+import { SerenityGuard } from "@/assets";
 export const Partners = [
     {
         logo: SerenityGuard,
