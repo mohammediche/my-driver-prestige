@@ -1,4 +1,4 @@
-export { default as LogoMyDriverPrestige } from "./images/logo-my-driver-prestige.svg";
+export { default as Logo } from "./images/logo-my-driver-prestige.svg";
 export { default as BgHero } from "./images/bg-hero.png";
 export { default as About } from "./images/about.png";
 export { default as TrajetPerso } from "./images/trajet_personnalise.jpeg";
@@ -13,3 +13,15 @@ export { default as SerenityGuard } from "./images/serenity-guard.png";
 export { default as Bg } from "./images/bg.jpg";
 export { default as BgBanner } from "./images/bg-banner.png";
 export { default as ParisView } from "./images/paris-view.jpg";
+
+export { default as Visa } from "./images/paiements/visa.png";
+export { default as Mastercard } from "./images/paiements/mastercard.png";
+export { default as AmericanExpress } from "./images/paiements/american-express.png";
+export { default as Cb } from "./images/paiements/cb.png";
+
+export { default as Facebook } from "./images/reseaux-sociaux/facebook.svg";
+export { default as Insta } from "./images/reseaux-sociaux/insta.svg";
+export { default as Snapchat } from "./images/reseaux-sociaux/snapchat.svg";
+export { default as Tiktok } from "./images/reseaux-sociaux/tiktok.svg";
+
+
