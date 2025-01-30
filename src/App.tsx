@@ -1,12 +1,14 @@
-import {BrowserRouter} from "react-router-dom";
+import { BrowserRouter } from "react-router-dom";
 import Routing from "@/routes/Routing";
+import ScrollToTop from "./components/ScrollToTop";
 
 const App = () => {
 
   return (
-      <BrowserRouter>
-        <Routing />
-      </BrowserRouter>
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routing />
+    </BrowserRouter>
 
   );
 };
