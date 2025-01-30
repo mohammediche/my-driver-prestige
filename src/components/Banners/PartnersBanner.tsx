@@ -1,5 +1,5 @@
 import { Partners } from "@/const/partners";
-import { ShakeHands } from "../../assets/index";
+import { ShakeHands } from "@/assets";
 
 interface PartnerLogoProps {
     url: string;

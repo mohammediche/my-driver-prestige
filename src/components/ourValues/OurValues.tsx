@@ -1,6 +1,6 @@
 import { OurValuesCards } from "@/const/ourValues-cards";
 import { Card } from "./Card";
-import { Bg } from "../../assets/index";
+import { Bg } from "@/assets";
 
 const OurValues = () => {
     return (
