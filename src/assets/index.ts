@@ -12,3 +12,4 @@ export { default as ShakeHands } from "./images/shake-hands.jpg";
 export { default as SerenityGuard } from "./images/serenity-guard.png";
 export { default as Bg } from "./images/bg.jpg";
 export { default as BgBanner } from "./images/bg-banner.png";
+export { default as ParisView } from "./images/paris-view.jpg";
