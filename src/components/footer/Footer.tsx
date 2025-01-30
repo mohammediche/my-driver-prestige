@@ -73,13 +73,13 @@ export const Footer = () => {
                                             {isOpen && (
                                                 <div className="pl-4">
                                                     {ServicesCards.map((item, index) => (
-                                                        <div
+                                                        <a href={`/services/${item.id}`}
                                                             key={index}
                                                             className="flex items-center space-x-2 px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
                                                         >
                                                             <item.icon className="h-5 w-5" />
                                                             <span>{item?.title}</span>
-                                                        </div>
+                                                        </a>
                                                     ))}
                                                 </div>
                                             )}
