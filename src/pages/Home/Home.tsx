@@ -1,4 +1,4 @@
-// import MainForm from "@/components/MainForm/MainForm";
+import MainForm from "@/components/MainForm/MainForm";
 // import CustomServiceForm from "@/components/customServiceForm/CustomServiceForm";
 // import DriverForm from "@/components/driverForm/DriverForm";
 import DriverBanner from "@/components/Banners/DriverBanner";
@@ -14,12 +14,14 @@ const Home = () => {
 
     return (
         <div className="w-full min-h-screen bg-black">
-            {/* <MainForm />
+
+            {/*
 
         <CustomServiceForm/>
 
         <DriverForm/> */}
             <Hero />
+            <MainForm />
             <About />
             <Services />
             <PartnersBanner />
