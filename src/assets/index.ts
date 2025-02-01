@@ -24,4 +24,6 @@ export { default as Insta } from "./images/reseaux-sociaux/insta.svg";
 export { default as Snapchat } from "./images/reseaux-sociaux/snapchat.svg";
 export { default as Tiktok } from "./images/reseaux-sociaux/tiktok.svg";
 
+export { default as PreparingMeeting } from "./images/preparing-meeting.jpg";
+
 

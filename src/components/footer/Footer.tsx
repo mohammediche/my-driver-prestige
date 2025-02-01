@@ -7,6 +7,14 @@ export const Footer = () => {
     const today = new Date();
     const [isOpen, setIsOpen] = useState(false);
 
+    const menuItems = [
+        { label: "Accueil", path: "/" },
+        { label: "Services", path: "/services", hasSubmenu: true },
+        { label: "Postuler", path: "/chauffeur" },
+        { label: "À propos", path: "/a-propos" },
+        { label: "Contact", path: "/contact" },
+    ];
+
     return (
         <footer className="bg-black text-white py-10 border-t border-gray-800">
             <div className="max-w-7xl mx-auto px-4">
@@ -32,21 +40,13 @@ export const Footer = () => {
                     <div>
                         <h3 className="text-[#D8FF91] text-xl font-semibold mb-4">Nos Services</h3>
                         <ul className="space-y-2">
-                            {[
-                                "Trajets personnalisés",
-                                "Aéroports et gares",
-                                "Les parcs d'attractions",
-                                "Transports scolaires",
-                                "Excursions touristique",
-                                "Événements",
-                                "Partenariat entreprises",
-                            ].map((item) => (
-                                <li key={item}>
+                            {ServicesCards.map((service, i) => (
+                                <li key={i}>
                                     <a
-                                        href="#"
+                                        href={`/services/${service.id}`}
                                         className="hover:text-[#D8FF91] transition-colors"
                                     >
-                                        {item}
+                                        {service.title}
                                     </a>
                                 </li>
                             ))}
@@ -56,43 +56,41 @@ export const Footer = () => {
                     <div>
                         <h3 className="text-[#D8FF91] text-xl font-semibold mb-4">Nos pages</h3>
                         <ul className="space-y-2">
-                            {["Accueil", "Services", "Postuler", "À propos", "Contact"].map(
-                                (item) => (
-                                    item === "Services" ?
-                                        <div className="relative">
-                                            <button
-                                                className="flex items-center text-white hover:text-[#D8FF91]"
-                                                onClick={() => setIsOpen(!isOpen)}
-                                                onMouseEnter={() => setIsOpen(true)}
-                                            >
-                                                Services
-                                                <ChevronDown
-                                                    className={`ml-1 h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                                                />
-                                            </button>
-                                            {isOpen && (
-                                                <div className="pl-4">
-                                                    {ServicesCards.map((item, index) => (
-                                                        <a href={`/services/${item.id}`}
-                                                            key={index}
-                                                            className="flex items-center space-x-2 px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
-                                                        >
-                                                            <item.icon className="h-5 w-5" />
-                                                            <span>{item?.title}</span>
-                                                        </a>
-                                                    ))}
-                                                </div>
-                                            )}
-                                        </div> :
-                                        <li key={item}>
-                                            <a
-                                                href="#"
-                                                className="hover:text-[#D8FF91] transition-colors"
-                                            >
-                                                {item}
-                                            </a>
-                                        </li>
-                                ),
+                            {menuItems.map(({ label, path, hasSubmenu }) =>
+                                hasSubmenu ? (
+                                    <div key={label} className="relative">
+                                        <button
+                                            className="flex items-center text-white hover:text-[#D8FF91]"
+                                            onClick={() => setIsOpen(!isOpen)}
+                                            onMouseEnter={() => setIsOpen(true)}
+                                        >
+                                            {label}
+                                            <ChevronDown
+                                                className={`ml-1 h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                                            />
+                                        </button>
+                                        {isOpen && (
+                                            <div className="pl-4">
+                                                {ServicesCards.map((service, index) => (
+                                                    <a
+                                                        href={`/services/${service.id}`}
+                                                        key={index}
+                                                        className="flex items-center space-x-2 px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
+                                                    >
+                                                        <service.icon className="h-5 w-5" />
+                                                        <span>{service?.title}</span>
+                                                    </a>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <li key={label}>
+                                        <a href={path} className="hover:text-[#D8FF91] transition-colors">
+                                            {label}
+                                        </a>
+                                    </li>
+                                )
                             )}
                         </ul>
                     </div>
