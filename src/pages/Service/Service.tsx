@@ -50,7 +50,7 @@ export function Service() {
                     <div className="p-4 md:p-8">
                         <h1 className="text-4xl font-bold mb-6">{myService?.title}</h1>
                         <p className="text-lg mb-8 text-gray-300">{myService?.description}</p>
-                        <h2 className="text-2xl font-semibold mb-4">Caractéristiques</h2>
+                        <h2 className="text-2xl font-semibold mb-4">Avantages</h2>
                         <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {features.map((feature, index) => (
                                 <li key={index} className="flex items-center">

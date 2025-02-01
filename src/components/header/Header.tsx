@@ -16,11 +16,13 @@ export const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <img
-              src={Logo}
-              alt="MY DRIVER PRESTIGE logo"
-              className="h-12"
-            />
+            <a href="/">
+              <img
+                src={Logo}
+                alt="MY DRIVER PRESTIGE logo"
+                className="h-12"
+              />
+            </a>
           </div>
           <nav className="hidden md:flex space-x-8">
             <a href="#" className="text-white hover:text-[#D8FF91]">
@@ -47,7 +49,7 @@ export const Header = () => {
                 </div>
               )}
             </div>
-            <a href="#" className="text-white hover:text-[#D8FF91]">
+            <a href="/chauffeur" className="text-white hover:text-[#D8FF91]">
               Chauffeur
             </a>
             <a href="#" className="text-white hover:text-[#D8FF91]">
@@ -113,7 +115,7 @@ export const Header = () => {
                 </div>
               )}
               <a
-                href="#"
+                href="/chaffeur"
                 className="block px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
               >
                 Chauffeur
