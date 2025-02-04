@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ServicesCards } from "@/const";
-import { Contact } from "@/components/contact/Contact";
+import { ContactComponent } from "@/components/contact/ContactComponent";
 const features = [
     "Nos chauffeurs expérimentés parlent français, anglais, espagnol et arabe",
     "Service sur mesure",
@@ -59,7 +59,7 @@ export function Service() {
                                 </li>
                             ))}
                         </ul>
-                        <Contact />
+                        <ContactComponent />
                     </div>
                 </div>
             </div>
