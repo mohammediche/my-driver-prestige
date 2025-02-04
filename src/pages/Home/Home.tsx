@@ -7,7 +7,7 @@ import { Services } from "@/components/Services/Services";
 import { About } from "@/components/about/About";
 import { Hero } from "@/components/hero/Hero";
 import OurValues from "@/components/ourValues/OurValues";
-import { Contact } from "@/components/contact/Contact";
+import { ContactComponent } from "@/components/contact/ContactComponent";
 
 
 const Home = () => {
@@ -27,7 +27,7 @@ const Home = () => {
             <PartnersBanner />
             <OurValues />
             <DriverBanner />
-            <Contact />
+            <ContactComponent />
         </div>
     )
 

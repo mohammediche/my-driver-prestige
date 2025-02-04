@@ -4,6 +4,7 @@ import Home from '@/pages/Home/Home';
 import { Service } from '@/pages/Service/Service';
 import Layout from './Layout';
 import { Driver } from '@/pages/Driver/Driver';
+import Contact from '@/pages/Contact/Contact';
 const Routing = () => {
     return (
         <Routes>
@@ -12,6 +13,7 @@ const Routing = () => {
                 <Route index element={<Home />} />
                 <Route path="/services/:serviceId" element={<Service />} />
                 <Route path="/chauffeur" element={<Driver />} />
+                <Route path="/contact" element={<Contact />} />
             </Route>
         </Routes>
     );

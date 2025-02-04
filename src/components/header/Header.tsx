@@ -25,7 +25,7 @@ export const Header = () => {
             </a>
           </div>
           <nav className="hidden md:flex space-x-8">
-            <a href="#" className="text-white hover:text-[#D8FF91]">
+            <a href="/" className="text-white hover:text-[#D8FF91]">
               Accueil
             </a>
             <div className="relative">
@@ -52,10 +52,10 @@ export const Header = () => {
             <a href="/chauffeur" className="text-white hover:text-[#D8FF91]">
               Chauffeur
             </a>
-            <a href="#" className="text-white hover:text-[#D8FF91]">
+            <a href="a-propos" className="text-white hover:text-[#D8FF91]">
               À propos
             </a>
-            <a href="#" className="text-white hover:text-[#D8FF91]">
+            <a href="/contact" className="text-white hover:text-[#D8FF91]">
               Contact
             </a>
           </nav>
@@ -121,13 +121,13 @@ export const Header = () => {
                 Chauffeur
               </a>
               <a
-                href="#"
+                href="a-propos"
                 className="block px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
               >
                 À propos
               </a>
               <a
-                href="#"
+                href="/contact"
                 className="block px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
               >
                 Contact

@@ -1,6 +1,6 @@
 import { ParisView } from "@/assets/";
 import CustomServiceForm from "../customServiceForm/CustomServiceForm";
-export const Contact = () => {
+export const ContactComponent = () => {
     return (
         <section className="w-full py-20">
             <div className="text-center mb-12">
