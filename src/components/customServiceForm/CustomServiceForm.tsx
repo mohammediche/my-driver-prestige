@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, {useState} from "react";
 import { useForm } from "react-hook-form";
 import { ChevronDown } from "lucide-react";
 import FormModel from "@/components/formModel/FormModel";
 import { serviceFormSchema, type ServiceFormData, PopupFormData } from "@/lib/schema"
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
+import {usePopup} from "@/components/context/PopupContext";
 import { ServicesCards } from "@/const";
 
 
@@ -12,24 +13,23 @@ const CustomServiceForm = () => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [customServiceData, setCustomServiceData] = useState<ServiceFormData | null>(null);
+    const { showPopup } = usePopup();
 
-    const { register, handleSubmit, reset, formState: { errors } } = useForm<ServiceFormData>({
-        resolver: zodResolver(serviceFormSchema),
+
+    const { register, handleSubmit, reset,formState: {errors} } = useForm<ServiceFormData>({
+        resolver: zodResolver( serviceFormSchema),
     });
 
     const onSubmit = async (data: ServiceFormData) => {
-        console.log('first', data)
         setCustomServiceData(data)
         setIsModalOpen(true)
     };
 
     const handleCustomServiceSubmit = async (clientData: PopupFormData) => {
-        console.log('secend', clientData)
         const customServiceFormatedData = {
             destinationDetails: customServiceData,
             clientDetails: clientData
         }
-        console.log('customServiceFormatedData', customServiceFormatedData)
         try {
             const customServiceInfo = await axios.post("http://localhost:5000/custom-rides/create",
                 customServiceFormatedData,
@@ -40,10 +40,14 @@ const CustomServiceForm = () => {
                 })
             reset()
             setIsModalOpen(false)
-
+            showPopup("success", "Votre demande a été envoyée avec succès!");
 
         } catch (error) {
             console.error("Error submitting quote:", error);
+            showPopup(
+                "error",
+                error instanceof Error ? error.message : "Une erreur est survenue",
+            );
         }
     };
 
@@ -73,17 +77,17 @@ const CustomServiceForm = () => {
                 </div>
 
                 <div className="relative">
-                    <input
-                        type="number"
-                        placeholder="Nombre de personnes"
-                        {...register("numberOfPeople")}
-                        className="w-full bg-[#1a1a1a] text-gray-300 p-4 rounded-lg border border-gray-700 focus:outline-none focus:border-gray-500"
-                    />
-                    {errors.numberOfPeople && (
-                        <p className="text-red-500 text-sm mt-1">
-                            {errors.numberOfPeople.message}
-                        </p>
-                    )}
+                <input
+                    type="number"
+                    placeholder="Nombre de personnes"
+                    {...register("numberOfPeople")}
+                    className="w-full bg-[#1a1a1a] text-gray-300 p-4 rounded-lg border border-gray-700 focus:outline-none focus:border-gray-500"
+                />
+                {errors.numberOfPeople && (
+                    <p className="text-red-500 text-sm mt-1">
+                        {errors.numberOfPeople.message}
+                    </p>
+                )}
                 </div>
 
                 <div className="relative">

@@ -5,6 +5,7 @@ import { simpleJourneySchema, returnJourneySchema, type FormData, type PopupForm
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import FormModel from "@/components/formModel/FormModel";
+import {usePopup} from "@/components/context/PopupContext";
 
 
 
@@ -14,6 +15,8 @@ const MainForm = () => {
     const [rideType, setRideType] = useState("oneway");
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [rideData, setRideData] = useState<FormData | null>(null);
+    const { showPopup } = usePopup();
+
 
     const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(isReturnJourney ? returnJourneySchema : simpleJourneySchema),
@@ -43,8 +46,13 @@ const MainForm = () => {
             })
             setIsModalOpen(false)
             reset()
+            showPopup("success", "Votre demande a été envoyée avec succès!");
 
         } catch (error) {
+            showPopup(
+                "error",
+                error instanceof Error ? error.message : "Une erreur est survenue",
+            );
             console.error("Error submitting quote:", error);
         }
     };

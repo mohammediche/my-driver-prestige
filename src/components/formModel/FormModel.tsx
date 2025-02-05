@@ -75,11 +75,6 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm }: QuoteModalProps
                                     placeholder="Service de sécurité rapprochée"
                                     className="w-full p-3 border rounded-md"
                                 />
-                                {errors.serviceSecurite && (
-                                    <p className="text-red-500 text-sm mt-1">
-                                        {errors.serviceSecurite.message}
-                                    </p>
-                                )}
                             </div>
                             <div>
                                 <input

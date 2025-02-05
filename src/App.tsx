@@ -1,15 +1,19 @@
 import { BrowserRouter } from "react-router-dom";
 import Routing from "@/routes/Routing";
 import ScrollToTop from "./components/ScrollToTop";
+import {PopupProvider} from "@/components/context/PopupContext";
+import {Popup} from "@/components/Popup.tsx/Popup";
 
 const App = () => {
 
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routing />
-    </BrowserRouter>
-
+      <PopupProvider>
+         <BrowserRouter>
+            <ScrollToTop />
+            <Routing />
+             <Popup />
+         </BrowserRouter>
+     </PopupProvider>
   );
 };
 

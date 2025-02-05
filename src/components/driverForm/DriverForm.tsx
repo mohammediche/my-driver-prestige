@@ -1,18 +1,48 @@
-import React from "react";
+import React, {useState} from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { driverFormSchema, type driverFormSchemaData } from "@/lib/schema";
+import axios from "axios";
+import {usePopup} from "@/components/context/PopupContext";
 
 const DriverForm = () => {
+
+    const { showPopup } = usePopup();
+
     const {
         register,
+        watch,
         handleSubmit,
+        reset,
         formState: { errors },
     } = useForm<driverFormSchemaData>({
         resolver: zodResolver(driverFormSchema),
     });
-    const onSubmit = (data: driverFormSchemaData) => {
-        console.log(data);
+
+    const cvFile = watch("cvFile");
+
+    const onSubmit = async (data: driverFormSchemaData) => {
+
+        const driverFormatedData = new FormData();
+        driverFormatedData.append('fullName', data.fullName);
+        driverFormatedData.append('email', data.email);
+        driverFormatedData.append('phoneNumber', data.phone);
+        driverFormatedData.append('about', data.about);
+        driverFormatedData.append('cvFile', data?.cvFile[0]);
+
+        try {
+            const driverInfo = await axios.post("http://localhost:5000/driver/create",driverFormatedData)
+            reset()
+            showPopup("success", "Votre demande a été envoyée avec succès!");
+
+
+        } catch (error) {
+            showPopup(
+                "error",
+                error instanceof Error ? error.message : "Une erreur est survenue",
+            );
+            console.error("Error submitting form:", error);
+        }
     };
     return (
         <main className="min-h-screen w-full bg-white p-4 md:p-8">
@@ -67,8 +97,13 @@ const DriverForm = () => {
                     <div>
                         <label className="inline-block px-4 py-2 border rounded-md cursor-pointer bg-white">
                             Importer votre CV
-                            <input type="file" {...register("cv")} className="hidden" />
+                            <input type="file" {...register("cvFile")} className="hidden" accept=".pdf,.doc,.docx"  />
                         </label>
+                        {cvFile && cvFile[0] && (
+                            <div className="mt-2 text-sm text-gray-600">
+                                Fichier sélectionné : {cvFile[0].name}
+                            </div>
+                        )}
                     </div>
                     <div className="flex items-start gap-2">
                         <input type="checkbox" {...register("consent")} className="mt-1" />
