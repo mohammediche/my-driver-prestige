@@ -1,8 +1,8 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { MapPin, Calendar, ArrowRight } from "lucide-react";
-import { simpleJourneySchema, returnJourneySchema, type FormData,type PopupFormData} from '@/lib/schema'
-import {zodResolver} from "@hookform/resolvers/zod";
+import { simpleJourneySchema, returnJourneySchema, type FormData, type PopupFormData } from '@/lib/schema'
+import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import FormModel from "@/components/formModel/FormModel";
 
@@ -15,8 +15,8 @@ const MainForm = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [rideData, setRideData] = useState<FormData | null>(null);
 
-    const { register, handleSubmit, reset,formState: {errors} } = useForm<FormData>({
-        resolver: zodResolver( isReturnJourney ? returnJourneySchema : simpleJourneySchema),
+    const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
+        resolver: zodResolver(isReturnJourney ? returnJourneySchema : simpleJourneySchema),
     });
 
 
@@ -36,9 +36,11 @@ const MainForm = () => {
             clientDetails: clientData
         }
         try {
-            const rideInfo = await axios.post("http://localhost:5000/rides/create",rideFormatedData,{ headers: {
+            const rideInfo = await axios.post("http://localhost:5000/rides/create", rideFormatedData, {
+                headers: {
                     "Content-Type": "application/json",
-                }})
+                }
+            })
             setIsModalOpen(false)
             reset()
 
@@ -49,7 +51,7 @@ const MainForm = () => {
 
 
     return (
-        <div className="min-h-screen w-full bg-gray-900 p-4">
+        <div className="relative w-full p-4">
             <div className="max-w-6xl mx-auto">
                 <div className="flex gap-2 mb-6">
                     <button

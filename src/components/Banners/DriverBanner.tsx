@@ -16,10 +16,10 @@ const DriverBanner = () => {
                         Vous êtes chauffeur VTC et recherchez un poste stable au sein
                         d'une entreprise sérieuse et professionnelle ?
                     </h4>
-                    <button className="bg-[#C8FF65] hover:bg-[#b8ef55] transition-colors text-black px-4 py-2 text-sm md:px-6 md:py-3 md:text-lg rounded-full font-medium"
+                    <a href="/chauffeur" className="bg-[#C8FF65] hover:bg-[#b8ef55] transition-colors text-black px-4 py-2 text-sm md:px-6 md:py-3 md:text-lg rounded-full font-medium"
                     >
                         Postulez dès maintenant !
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>

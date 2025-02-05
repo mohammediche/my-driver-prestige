@@ -27,8 +27,8 @@ const DriverForm = () => {
                         />
                         {errors.fullName && (
                             <span className="text-red-500 text-sm">
-                            {errors.fullName.message}
-                          </span>
+                                {errors.fullName.message}
+                            </span>
                         )}
                     </div>
                     <div>
@@ -40,8 +40,8 @@ const DriverForm = () => {
                         />
                         {errors.email && (
                             <span className="text-red-500 text-sm">
-                {errors.email.message}
-              </span>
+                                {errors.email.message}
+                            </span>
                         )}
                     </div>
                     <div>
@@ -53,16 +53,16 @@ const DriverForm = () => {
                         />
                         {errors.phone && (
                             <span className="text-red-500 text-sm">
-                {errors.phone.message}
-              </span>
+                                {errors.phone.message}
+                            </span>
                         )}
                     </div>
                     <div>
-            <textarea
-                placeholder="Parlez-nous de vous.."
-                {...register("about")}
-                className="w-full p-3 border rounded-md h-32"
-            />
+                        <textarea
+                            placeholder="Parlez-nous de vous.."
+                            {...register("about")}
+                            className="w-full p-3 border rounded-md h-32"
+                        />
                     </div>
                     <div>
                         <label className="inline-block px-4 py-2 border rounded-md cursor-pointer bg-white">
@@ -79,8 +79,8 @@ const DriverForm = () => {
                     </div>
                     {errors.consent && (
                         <span className="text-red-500 text-sm block">
-              {errors.consent.message}
-            </span>
+                            {errors.consent.message}
+                        </span>
                     )}
                     <button
                         type="submit"
