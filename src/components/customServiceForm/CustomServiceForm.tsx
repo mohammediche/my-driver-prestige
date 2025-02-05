@@ -1,10 +1,11 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { ChevronDown } from "lucide-react";
 import FormModel from "@/components/formModel/FormModel";
-import {serviceFormSchema, type ServiceFormData, PopupFormData} from "@/lib/schema"
-import {zodResolver} from "@hookform/resolvers/zod";
+import { serviceFormSchema, type ServiceFormData, PopupFormData } from "@/lib/schema"
+import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
+import { ServicesCards } from "@/const";
 
 
 const CustomServiceForm = () => {
@@ -12,29 +13,31 @@ const CustomServiceForm = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [customServiceData, setCustomServiceData] = useState<ServiceFormData | null>(null);
 
-    const { register, handleSubmit, reset,formState: {errors} } = useForm<ServiceFormData>({
-        resolver: zodResolver( serviceFormSchema),
+    const { register, handleSubmit, reset, formState: { errors } } = useForm<ServiceFormData>({
+        resolver: zodResolver(serviceFormSchema),
     });
 
     const onSubmit = async (data: ServiceFormData) => {
-        console.log('first',data)
+        console.log('first', data)
         setCustomServiceData(data)
         setIsModalOpen(true)
     };
 
     const handleCustomServiceSubmit = async (clientData: PopupFormData) => {
-        console.log('secend',clientData)
+        console.log('secend', clientData)
         const customServiceFormatedData = {
             destinationDetails: customServiceData,
             clientDetails: clientData
         }
-        console.log('customServiceFormatedData',customServiceFormatedData)
+        console.log('customServiceFormatedData', customServiceFormatedData)
         try {
             const customServiceInfo = await axios.post("http://localhost:5000/custom-rides/create",
                 customServiceFormatedData,
-                { headers: {
-                    "Content-Type": "application/json",
-                }})
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                    }
+                })
             reset()
             setIsModalOpen(false)
 
@@ -45,7 +48,7 @@ const CustomServiceForm = () => {
     };
 
     return (
-        <div className="w-full max-w-lg mx-auto rounded-xl">
+        <div className="w-full max-w-2xl mx-auto rounded-xl">
             <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-4">
                 <div className="relative">
                     <select
@@ -53,13 +56,13 @@ const CustomServiceForm = () => {
                         className="w-full bg-[#1a1a1a] text-gray-300 p-4 rounded-lg appearance-none border border-gray-700 focus:outline-none focus:border-gray-500"
                     >
                         <option value="">Sélectionner le service souhaité</option>
-                        <option value="Trajets personnalisés">Trajets personnalisés</option>
-                        <option value="Aéroports et gares">Aéroports et gares</option>
-                        <option value="Les parcs d’attractions">Les parcs d’attractions</option>
-                        <option value="Transports scolaires">Transports scolaires</option>
-                        <option value="Excursions touristique">Excursions touristique</option>
-                        <option value="Évenements">Évenements</option>
-                        <option value="Partenariat entreprises">Partenariat entreprises</option>
+                        {
+                            ServicesCards.map((service) => {
+                                return (
+                                    <option value={service.title}>{service.title}</option>
+                                )
+                            })
+                        }
                     </select>
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
                     {errors.service && (
@@ -70,20 +73,23 @@ const CustomServiceForm = () => {
                 </div>
 
                 <div className="relative">
-                <input
-                    type="number"
-                    placeholder="Nombre de personnes"
-                    {...register("numberOfPeople")}
-                    className="w-full bg-[#1a1a1a] text-gray-300 p-4 rounded-lg border border-gray-700 focus:outline-none focus:border-gray-500"
-                />
-                {errors.numberOfPeople && (
-                    <p className="text-red-500 text-sm mt-1">
-                        {errors.numberOfPeople.message}
-                    </p>
-                )}
+                    <input
+                        type="number"
+                        placeholder="Nombre de personnes"
+                        {...register("numberOfPeople")}
+                        className="w-full bg-[#1a1a1a] text-gray-300 p-4 rounded-lg border border-gray-700 focus:outline-none focus:border-gray-500"
+                    />
+                    {errors.numberOfPeople && (
+                        <p className="text-red-500 text-sm mt-1">
+                            {errors.numberOfPeople.message}
+                        </p>
+                    )}
                 </div>
 
                 <div className="relative">
+                    <label htmlFor="departureDate" className="block text-sm text-gray-500 mb-2">
+                        Date de départ
+                    </label>
                     <input
                         type="date"
                         placeholder="Date de départ"
@@ -97,6 +103,9 @@ const CustomServiceForm = () => {
                     )}
                 </div>
                 <div className="relative">
+                    <label htmlFor="returnDate" className="block text-sm text-gray-500 mb-2">
+                        Date du retour
+                    </label>
                     <input
                         type="date"
                         placeholder="Date du retour"

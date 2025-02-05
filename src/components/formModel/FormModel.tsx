@@ -1,4 +1,3 @@
-import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { X } from "lucide-react";
@@ -12,7 +11,7 @@ interface QuoteModalProps {
     submitButtonText?: string;
     isServiceForm?: boolean;
 }
-const FormModel = ({ isOpen,onClose,onSubmit,isServiceForm}: QuoteModalProps) => {
+const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm }: QuoteModalProps) => {
     const {
         register,
         handleSubmit,
@@ -24,7 +23,7 @@ const FormModel = ({ isOpen,onClose,onSubmit,isServiceForm}: QuoteModalProps) =>
     if (!isOpen) return null;
     return (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className=" rounded-2xl p-6 w-full max-w-lg mx-4 relative">
+            <div className="rounded-2xl p-6 w-full max-w-2xl mx-4 relative max-h-[90vh] overflow-y-auto">
                 <button
                     onClick={onClose}
                     className="absolute right-8 top-8 text-gray-400 hover:text-gray-800"
@@ -32,7 +31,7 @@ const FormModel = ({ isOpen,onClose,onSubmit,isServiceForm}: QuoteModalProps) =>
                     <X size={24} />
                 </button>
 
-                <div className=" w-full bg-white p-4 md:p-8">
+                <div className="w-full bg-white p-4 md:p-8">
                     <form
                         onSubmit={handleSubmit(onSubmit)}
                         className="max-w-2xl mx-auto space-y-6"
@@ -41,7 +40,7 @@ const FormModel = ({ isOpen,onClose,onSubmit,isServiceForm}: QuoteModalProps) =>
                             Finaliser votre demande de devis :
                         </h1>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {!isServiceForm &&
+                            {!isServiceForm && (
                                 <>
                                     <div>
                                         <input
@@ -68,9 +67,7 @@ const FormModel = ({ isOpen,onClose,onSubmit,isServiceForm}: QuoteModalProps) =>
                                         )}
                                     </div>
                                 </>
-
-                            }
-
+                            )}
 
                             <div>
                                 <input
@@ -122,23 +119,21 @@ const FormModel = ({ isOpen,onClose,onSubmit,isServiceForm}: QuoteModalProps) =>
                                 )}
                             </div>
                         </div>
-                        {!isServiceForm &&
-                            <>
-                                <div>
-                              <textarea
-                                  {...register("details")}
-                                  placeholder="Dites-nous en plus..."
-                                  className="w-full p-3 border rounded-md h-32"
-                              />
-                                    {errors.details && (
-                                        <p className="text-red-500 text-sm mt-1">
-                                            {errors.details.message}
-                                        </p>
-                                    )}
-                                </div>
-                            </>
-                        }
 
+                        {!isServiceForm && (
+                            <div>
+                                <textarea
+                                    {...register("details")}
+                                    placeholder="Dites-nous en plus..."
+                                    className="w-full p-3 border rounded-md h-32"
+                                />
+                                {errors.details && (
+                                    <p className="text-red-500 text-sm mt-1">
+                                        {errors.details.message}
+                                    </p>
+                                )}
+                            </div>
+                        )}
 
                         <button
                             type="submit"

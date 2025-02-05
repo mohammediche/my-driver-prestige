@@ -59,6 +59,19 @@ export function Service() {
                                 </li>
                             ))}
                         </ul>
+                        <div className="py-4 md:py-8">
+                            <h2 className="text-2xl font-semibold mb-4">Service complémentaire</h2>
+                            <p className="text-lg mb-8 text-gray-300">
+                                Nous avons à cœur de collaborer avec des experts reconnus dans leur domaine afin de garantir
+                                un service d’exception à nos clients. C’est pourquoi nous sommes fiers de compter parmi nos
+                                partenaires <strong>Serenity Guard</strong>, une société spécialisée en protection rapprochée. Avec 25 ans
+                                d’expérience dans la sécurité Publique et des missions réalisées dans des environnements
+                                sensibles, <strong>Serenity Guard</strong> incarne le professionnalisme et la rigueur indispensables
+                                à ce type de prestations. Grâce à ce partenariat, nous proposons à nos clients, sur demande
+                                et après étude personnalisée, des services de protection rapprochée adaptés à leurs besoins
+                                spécifiques. Pour toute demande de devis, n’hésitez pas à nous contacter.
+                            </p>
+                        </div>
                         <ContactComponent />
                     </div>
                 </div>

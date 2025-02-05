@@ -22,7 +22,7 @@ export const About = () => {
                         quotidien. Basée à Paris, elle propose une expérience de transport
                         sur-mesure, combinant confort et modernité....
                     </p>
-                    <a href="#" className="flex items-center gap-2 text-[#D8FF91] border border-[#D8FF91] rounded-full px-8 py-3 w-fit hover:bg-[#D8FF91] hover:text-black transition-colors">
+                    <a href="/a-propos" className="flex items-center gap-2 text-[#D8FF91] border border-[#D8FF91] rounded-full px-8 py-3 w-fit hover:bg-[#D8FF91] hover:text-black transition-colors">
                         Nous Découvrir
                         <ArrowRight size={20} />
                     </a>
