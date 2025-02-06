@@ -140,6 +140,8 @@ export const Footer = () => {
                     <p className="text-sm text-gray-400">
                         Copyright © {today.getFullYear()} MY DRIVER PRESTIGE. Tous droits réservés.
                     </p>
+                    <a href="/mentions-legales">Mentions Légales</a>
+                    <a href="/politique-confidentialite">Politique de confidentialité</a>
                     <div className="flex gap-4">
                         <img
                             src={Visa}
