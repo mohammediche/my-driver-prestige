@@ -1,4 +1,3 @@
-import React from "react";
 import { X, CheckCircle, XCircle } from "lucide-react";
 import { usePopup } from "../context/PopupContext";
 export function Popup() {

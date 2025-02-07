@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { MapPin, Calendar, ArrowRight } from "lucide-react";
 import { simpleJourneySchema, returnJourneySchema, type FormData, type PopupFormData } from '@/lib/schema'
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import FormModel from "@/components/formModel/FormModel";
-import {usePopup} from "@/components/context/PopupContext";
+import { usePopup } from "@/components/context/PopupContext";
 import API from "@/API"
 
 
@@ -40,7 +40,7 @@ const MainForm = () => {
             clientDetails: clientData
         }
         try {
-            const rideInfo = await axios.post( `${API.getBaseURL()}/rides/create`, rideFormatedData, {
+            await axios.post(`${API.getBaseURL()}/rides/create`, rideFormatedData, {
                 headers: {
                     "Content-Type": "application/json",
                 }

@@ -2,6 +2,7 @@ import { Visa, Mastercard, AmericanExpress, Cb, Facebook, Insta, Snapchat, Tikto
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { ServicesCards } from "@/const";
+import DynamicLink from "../DynamicLink";
 
 export const Footer = () => {
     const today = new Date();
@@ -104,34 +105,34 @@ export const Footer = () => {
                             />
                         </div>
                         <div className="flex gap-8 mb-6">
-                            <a href="#" className="hover:text-[#D8FF91] transition-colors">
+                            <DynamicLink to="#" className="hover:text-[#D8FF91] transition-colors">
                                 <img
                                     src={Facebook}
                                     alt="Visiter notre page Facebook"
                                     className="h-6"
                                 />
-                            </a>
-                            <a href="#" className="hover:text-[#D8FF91] transition-colors">
+                            </DynamicLink>
+                            <DynamicLink to="#" className="hover:text-[#D8FF91] transition-colors">
                                 <img
                                     src={Insta}
                                     alt="Visiter notre page Instagram"
                                     className="h-6"
                                 />
-                            </a>
-                            <a href="#" className="hover:text-[#D8FF91] transition-colors">
+                            </DynamicLink>
+                            <DynamicLink to="#" className="hover:text-[#D8FF91] transition-colors">
                                 <img
                                     src={Tiktok}
                                     alt="Visiter notre page Tiktok"
                                     className="h-6"
                                 />
-                            </a>
-                            <a href="#" className="hover:text-[#D8FF91] transition-colors">
+                            </DynamicLink>
+                            <DynamicLink to="#" className="hover:text-[#D8FF91] transition-colors">
                                 <img
                                     src={Snapchat}
                                     alt="Visiter notre page Snapchat"
                                     className="h-6"
                                 />
-                            </a>
+                            </DynamicLink>
                         </div>
                     </div>
                 </div>
@@ -140,8 +141,8 @@ export const Footer = () => {
                     <p className="text-sm text-gray-400">
                         Copyright © {today.getFullYear()} MY DRIVER PRESTIGE. Tous droits réservés.
                     </p>
-                    <a href="/mentions-legales">Mentions Légales</a>
-                    <a href="/politique-confidentialite">Politique de confidentialité</a>
+                    <DynamicLink to="/mentions-legales">Mentions Légales</DynamicLink>
+                    <DynamicLink to="/politique-confidentialite">Politique de confidentialité</DynamicLink>
                     <div className="flex gap-4">
                         <img
                             src={Visa}

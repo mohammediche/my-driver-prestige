@@ -16,7 +16,6 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm }: QuoteModalProps
         register,
         handleSubmit,
         formState: { errors },
-        reset
     } = useForm<PopupFormData>({
         resolver: zodResolver(popupFormSchema),
     });

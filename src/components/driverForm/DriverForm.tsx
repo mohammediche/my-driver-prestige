@@ -1,9 +1,8 @@
-import React, {useState} from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { driverFormSchema, type driverFormSchemaData } from "@/lib/schema";
 import axios from "axios";
-import {usePopup} from "@/components/context/PopupContext";
+import { usePopup } from "@/components/context/PopupContext";
 import API from "@/API";
 
 const DriverForm = () => {
@@ -32,7 +31,7 @@ const DriverForm = () => {
         driverFormatedData.append('cvFile', data?.cvFile[0]);
 
         try {
-            const driverInfo = await axios.post(`${API.getBaseURL()}/driver/create`,driverFormatedData)
+            await axios.post(`${API.getBaseURL()}/driver/create`, driverFormatedData)
             reset()
             showPopup("success", "Votre demande a été envoyée avec succès!");
 
@@ -98,7 +97,7 @@ const DriverForm = () => {
                     <div>
                         <label className="inline-block px-4 py-2 border rounded-md cursor-pointer bg-white">
                             Importer votre CV
-                            <input type="file" {...register("cvFile")} className="hidden" accept=".pdf,.doc,.docx"  />
+                            <input type="file" {...register("cvFile")} className="hidden" accept=".pdf,.doc,.docx" />
                         </label>
                         {cvFile && cvFile[0] && (
                             <div className="mt-2 text-sm text-gray-600">

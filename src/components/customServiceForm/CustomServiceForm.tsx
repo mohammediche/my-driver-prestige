@@ -1,11 +1,11 @@
-import React, {useState} from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { ChevronDown } from "lucide-react";
 import FormModel from "@/components/formModel/FormModel";
 import { serviceFormSchema, type ServiceFormData, PopupFormData } from "@/lib/schema"
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
-import {usePopup} from "@/components/context/PopupContext";
+import { usePopup } from "@/components/context/PopupContext";
 import { ServicesCards } from "@/const";
 import API from "@/API";
 
@@ -17,8 +17,8 @@ const CustomServiceForm = () => {
     const { showPopup } = usePopup();
 
 
-    const { register, handleSubmit, reset,formState: {errors} } = useForm<ServiceFormData>({
-        resolver: zodResolver( serviceFormSchema),
+    const { register, handleSubmit, reset, formState: { errors } } = useForm<ServiceFormData>({
+        resolver: zodResolver(serviceFormSchema),
     });
 
     const onSubmit = async (data: ServiceFormData) => {
@@ -32,7 +32,7 @@ const CustomServiceForm = () => {
             clientDetails: clientData
         }
         try {
-            const customServiceInfo = await axios.post(`${API.getBaseURL()}/custom-rides/create`,
+            await axios.post(`${API.getBaseURL()}/custom-rides/create`,
                 customServiceFormatedData,
                 {
                     headers: {
@@ -78,17 +78,17 @@ const CustomServiceForm = () => {
                 </div>
 
                 <div className="relative">
-                <input
-                    type="number"
-                    placeholder="Nombre de personnes"
-                    {...register("numberOfPeople")}
-                    className="w-full bg-[#1a1a1a] text-gray-300 p-4 rounded-lg border border-gray-700 focus:outline-none focus:border-gray-500"
-                />
-                {errors.numberOfPeople && (
-                    <p className="text-red-500 text-sm mt-1">
-                        {errors.numberOfPeople.message}
-                    </p>
-                )}
+                    <input
+                        type="number"
+                        placeholder="Nombre de personnes"
+                        {...register("numberOfPeople")}
+                        className="w-full bg-[#1a1a1a] text-gray-300 p-4 rounded-lg border border-gray-700 focus:outline-none focus:border-gray-500"
+                    />
+                    {errors.numberOfPeople && (
+                        <p className="text-red-500 text-sm mt-1">
+                            {errors.numberOfPeople.message}
+                        </p>
+                    )}
                 </div>
 
                 <div className="relative">

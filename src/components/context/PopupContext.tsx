@@ -1,4 +1,4 @@
-import React, { useState, createContext, useContext } from "react";
+import { useState, createContext, useContext } from "react";
 interface PopupContextType {
     isOpen: boolean;
     type: "success" | "error";
@@ -12,8 +12,8 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
         isOpen: false,
         type: "success" as const,
         message: "",
-        showPopup: () => {},
-        hidePopup: () => {},
+        showPopup: () => { },
+        hidePopup: () => { },
     });
     const showPopup = (type: "success" | "error", message: string) => {
         setPopupState((prev) => ({

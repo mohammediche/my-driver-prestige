@@ -6,6 +6,7 @@ import {
 import { ServicesMenu } from "./ServicesMenu";
 import { ServicesCards } from "@/const";
 import Logo from "../../assets/images/logo-my-driver-prestige.svg";
+import DynamicLink from "../DynamicLink";
 
 export const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,18 +17,18 @@ export const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <a href="/">
+            <DynamicLink to="/">
               <img
                 src={Logo}
                 alt="MY DRIVER PRESTIGE logo"
                 className="h-12"
               />
-            </a>
+            </DynamicLink>
           </div>
           <nav className="hidden md:flex space-x-8">
-            <a href="/" className="text-white hover:text-[#D8FF91]">
+            <DynamicLink to="/" className="text-white hover:text-[#D8FF91]">
               Accueil
-            </a>
+            </DynamicLink>
             <div className="relative">
               <button
                 className="flex items-center text-white hover:text-[#D8FF91]"
@@ -49,15 +50,15 @@ export const Header = () => {
                 </div>
               )}
             </div>
-            <a href="/chauffeur" className="text-white hover:text-[#D8FF91]">
+            <DynamicLink to="/chauffeur" className="text-white hover:text-[#D8FF91]">
               Chauffeur
-            </a>
-            <a href="a-propos" className="text-white hover:text-[#D8FF91]">
+            </DynamicLink>
+            <DynamicLink to="a-propos" className="text-white hover:text-[#D8FF91]">
               À propos
-            </a>
-            <a href="/contact" className="text-white hover:text-[#D8FF91]">
+            </DynamicLink>
+            <DynamicLink to="/contact" className="text-white hover:text-[#D8FF91]">
               Contact
-            </a>
+            </DynamicLink>
           </nav>
           <button
             className="md:hidden text-white hover:text-[#D8FF91]"
@@ -114,24 +115,24 @@ export const Header = () => {
                   ))}
                 </div>
               )}
-              <a
-                href="/chaffeur"
+              <DynamicLink
+                to="/chaffeur"
                 className="block px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
               >
                 Chauffeur
-              </a>
-              <a
-                href="a-propos"
+              </DynamicLink>
+              <DynamicLink
+                to="a-propos"
                 className="block px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
               >
                 À propos
-              </a>
-              <a
-                href="/contact"
+              </DynamicLink>
+              <DynamicLink
+                to="/contact"
                 className="block px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
               >
                 Contact
-              </a>
+              </DynamicLink>
             </div>
           </div>
         )}

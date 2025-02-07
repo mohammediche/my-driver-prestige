@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import AboutImg from "../../assets/images/about.png";
+import DynamicLink from "../DynamicLink";
 export const About = () => {
     return (
         <section className="w-full bg-black py-20">
@@ -22,10 +23,10 @@ export const About = () => {
                         quotidien. Basée à Paris, elle propose une expérience de transport
                         sur-mesure, combinant confort et modernité....
                     </p>
-                    <a href="/a-propos" className="flex items-center gap-2 text-[#D8FF91] border border-[#D8FF91] rounded-full px-8 py-3 w-fit hover:bg-[#D8FF91] hover:text-black transition-colors">
+                    <DynamicLink to="/a-propos" className="flex items-center gap-2 text-[#D8FF91] border border-[#D8FF91] rounded-full px-8 py-3 w-fit hover:bg-[#D8FF91] hover:text-black transition-colors">
                         Nous Découvrir
                         <ArrowRight size={20} />
-                    </a>
+                    </DynamicLink>
                 </div>
             </div>
         </section>
