@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import {usePopup} from "@/components/context/PopupContext";
 import { ServicesCards } from "@/const";
+import API from "@/API";
 
 
 const CustomServiceForm = () => {
@@ -31,7 +32,7 @@ const CustomServiceForm = () => {
             clientDetails: clientData
         }
         try {
-            const customServiceInfo = await axios.post("http://localhost:5000/custom-rides/create",
+            const customServiceInfo = await axios.post(`${API.getBaseURL()}/custom-rides/create`,
                 customServiceFormatedData,
                 {
                     headers: {

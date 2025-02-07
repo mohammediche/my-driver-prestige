@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { driverFormSchema, type driverFormSchemaData } from "@/lib/schema";
 import axios from "axios";
 import {usePopup} from "@/components/context/PopupContext";
+import API from "@/API";
 
 const DriverForm = () => {
 
@@ -31,7 +32,7 @@ const DriverForm = () => {
         driverFormatedData.append('cvFile', data?.cvFile[0]);
 
         try {
-            const driverInfo = await axios.post("http://localhost:5000/driver/create",driverFormatedData)
+            const driverInfo = await axios.post(`${API.getBaseURL()}/driver/create`,driverFormatedData)
             reset()
             showPopup("success", "Votre demande a été envoyée avec succès!");
 

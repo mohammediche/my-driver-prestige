@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import FormModel from "@/components/formModel/FormModel";
 import {usePopup} from "@/components/context/PopupContext";
+import API from "@/API"
 
 
 
@@ -39,7 +40,7 @@ const MainForm = () => {
             clientDetails: clientData
         }
         try {
-            const rideInfo = await axios.post("http://localhost:5000/rides/create", rideFormatedData, {
+            const rideInfo = await axios.post( `${API.getBaseURL()}/rides/create`, rideFormatedData, {
                 headers: {
                     "Content-Type": "application/json",
                 }
