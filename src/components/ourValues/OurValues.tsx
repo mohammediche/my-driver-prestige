@@ -27,12 +27,13 @@ const OurValues = () => {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
                     {
-                        OurValuesCards.map((valueCard) => {
+                        OurValuesCards.map((valueCard, index) => {
                             return (
                                 <Card
                                     icon={valueCard.icon}
                                     title={valueCard.title}
                                     description={valueCard.description}
+                                    index={index}
                                 />
                             )
                         })

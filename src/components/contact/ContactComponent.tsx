@@ -13,7 +13,7 @@ export const ContactComponent = () => {
                 <div className="flex flex-col gap-6">
                     <CustomServiceForm />
                 </div>
-                <div className="w-full max-w-xs sm:max-w-md mx-auto hidden md:block">
+                <div className="w-full max-w-xs sm:max-w-md mx-auto hidden md:block ml-6 lg:ml-12">
                     <img
                         src={ParisView}
                         alt="Paris view"

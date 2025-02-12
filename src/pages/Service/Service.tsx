@@ -39,7 +39,7 @@ export function Service() {
                     <ArrowLeft className="mr-2 h-5 w-5" />
                     Retour
                 </Link>
-                <div className="bg-gray-900 rounded-lg shadow-lg overflow-hidden">
+                <div className="rounded-lg shadow-lg overflow-hidden">
                     <div className="h-96">
                         <img
                             src={myService?.img}
@@ -49,7 +49,7 @@ export function Service() {
                     </div>
                     <div className="p-4 md:p-8">
                         <h1 className="text-4xl font-bold mb-6">{myService?.title}</h1>
-                        <p className="text-lg mb-8 text-gray-300">{myService?.description}</p>
+                        <p className="text-lg mb-8 text-gray-300 text-justify">{myService?.description}</p>
                         <h2 className="text-2xl font-semibold mb-4">Avantages</h2>
                         <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {features.map((feature, index) => (
@@ -60,8 +60,8 @@ export function Service() {
                             ))}
                         </ul>
                         <div className="py-4 md:py-8">
-                            <h2 className="text-2xl font-semibold mb-4">Service complémentaire</h2>
-                            <p className="text-lg mb-8 text-gray-300">
+                            <h2 className="text-lg italic font-semibold mb-4">Service complémentaire</h2>
+                            <p className="text-base mb-8 text-gray-300 text-justify">
                                 Nous avons à cœur de collaborer avec des experts reconnus dans leur domaine afin de garantir
                                 un service d’exception à nos clients. C’est pourquoi nous sommes fiers de compter parmi nos
                                 partenaires <strong>Serenity Guard</strong>, une société spécialisée en protection rapprochée. Avec 25 ans

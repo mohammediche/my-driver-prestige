@@ -57,7 +57,7 @@ export const ServicesCards = [
         icon: Map,
         img: Excursion,
         id: "excursions-touristiques",
-        title: "Excursions touristique",
+        title: "Excursions touristiques",
         miniDescription: "Découvrez les merveilles de Paris à votre rythme, sans contrainte.",
         description: "Avec My Driver Prestige, découvrez Paris et ses merveilles autrement : à votre rythme, dans le confort d’un véhicule privé, et accompagné d’un chauffeur qui connaît la ville comme sa poche. Imaginez commencer votre journée au pied de la majestueuse Tour Eiffel, traverser la Seine pour admirer les somptueux jardins du musée du Louvre, puis faire une halte au cœur de Montmartre, là où l’histoire et l’art se croisent à chaque coin de rue. Laissez-vous ensuite guider jusqu’à la sérénité de Notre-Dame ou l’élégance de l’Avenue des Champs-Élysées, sans jamais vous soucier du stationnement ou des distances. Chaque monument devient une étape sur votre chemin, chaque trajet une pause confortable entre deux merveilles. Grâce à nos chauffeurs professionnels, vous pouvez multiplier les découvertes en toute simplicité et savourer pleinement chaque instant de votre excursion.",
 

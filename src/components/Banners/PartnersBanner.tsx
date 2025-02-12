@@ -21,12 +21,12 @@ export const PartnerLogo = ({ url, alt, key }: PartnerLogoProps) => {
 
 const PartnersBanner = () => {
     return (
-        <div className="relative bg-gray-900 py-16">
+        <div className="relative py-16">
             <div className="absolute inset-0 overflow-hidden">
                 <img
                     src={ShakeHands}
                     alt=""
-                    className="w-full h-full object-cover opacity-10"
+                    className="w-full h-full object-cover opacity-15"
                 />
             </div>
             <div className="relative max-w-7xl mx-auto px-4">
