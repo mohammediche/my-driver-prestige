@@ -14,9 +14,9 @@ export const Hero = () => {
         <div className="inset-0 bg-black bg-opacity-50" />
         <div className="relative h-[75%] max-w-7xl mx-auto p-6 flex flex-col justify-center"> {/**h-full */}
           <h1 className="text-white text-4xl md:text-6xl font-bold mb-8">
-            ROULEZ UNIQUE, ROULEZ AVEC
+            POUR UNE EXPÉRIENCE UNIQUE,
             <br />
-            MY DRIVER PRESTIGE
+            ROULEZ AVEC MY DRIVER PRESTIGE
           </h1>
           <p className="text-white text-base md:text-lg max-w-3xl shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
             Nous vous offrons bien plus qu'un simple trajet. Que vous

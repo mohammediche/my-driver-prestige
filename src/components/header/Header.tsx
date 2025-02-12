@@ -51,7 +51,7 @@ export const Header = () => {
               )}
             </div>
             <DynamicLink to="/chauffeur" className="text-white hover:text-[#D8FF91]">
-              Chauffeur
+              Chauffeurs
             </DynamicLink>
             <DynamicLink to="a-propos" className="text-white hover:text-[#D8FF91]">
               À propos
@@ -119,7 +119,7 @@ export const Header = () => {
                 to="/chaffeur"
                 className="block px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
               >
-                Chauffeur
+                Chauffeurs
               </DynamicLink>
               <DynamicLink
                 to="a-propos"

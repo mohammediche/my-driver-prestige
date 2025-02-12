@@ -45,7 +45,7 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm }: QuoteModalProps
                                         <input
                                             {...register("siegeBebe")}
                                             placeholder="Siège bébé"
-                                            className="w-full p-3 border rounded-md"
+                                            className="w-full text-black p-3 border rounded-md"
                                         />
                                         {errors.siegeBebe && (
                                             <p className="text-red-500 text-sm mt-1">
@@ -57,7 +57,7 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm }: QuoteModalProps
                                         <input
                                             {...register("pancartePersonnalisee")}
                                             placeholder="Pancarte personnalisée"
-                                            className="w-full p-3 border rounded-md"
+                                            className="w-full text-black p-3 border rounded-md"
                                         />
                                         {errors.pancartePersonnalisee && (
                                             <p className="text-red-500 text-sm mt-1">
@@ -72,14 +72,14 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm }: QuoteModalProps
                                 <input
                                     {...register("serviceSecurite")}
                                     placeholder="Service de sécurité rapprochée"
-                                    className="w-full p-3 border rounded-md"
+                                    className="w-full text-black p-3 border rounded-md"
                                 />
                             </div>
                             <div>
                                 <input
                                     {...register("nomComplet")}
                                     placeholder="Nom complet"
-                                    className="w-full p-3 border rounded-md"
+                                    className="w-full text-black p-3 border rounded-md"
                                 />
                                 {errors.nomComplet && (
                                     <p className="text-red-500 text-sm mt-1">
@@ -91,7 +91,7 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm }: QuoteModalProps
                                 <input
                                     {...register("telephone")}
                                     placeholder="Numéro de téléphone"
-                                    className="w-full p-3 border rounded-md"
+                                    className="w-full text-black p-3 border rounded-md"
                                 />
                                 {errors.telephone && (
                                     <p className="text-red-500 text-sm mt-1">
@@ -104,7 +104,7 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm }: QuoteModalProps
                                     {...register("email")}
                                     placeholder="Adresse e-mail"
                                     type="email"
-                                    className="w-full p-3 border rounded-md"
+                                    className="w-full text-black p-3 border rounded-md"
                                 />
                                 {errors.email && (
                                     <p className="text-red-500 text-sm mt-1">
@@ -119,7 +119,7 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm }: QuoteModalProps
                                 <textarea
                                     {...register("details")}
                                     placeholder="Dites-nous en plus..."
-                                    className="w-full p-3 border rounded-md h-32"
+                                    className="w-full text-black p-3 border rounded-md h-32"
                                 />
                                 {errors.details && (
                                     <p className="text-red-500 text-sm mt-1">

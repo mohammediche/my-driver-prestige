@@ -62,14 +62,14 @@ const MainForm = () => {
     return (
         <div className="relative w-full p-4">
             <div className="max-w-6xl mx-auto">
-                <div className="flex gap-2 mb-6">
+                <div className="flex gap-2 mb-2">
                     <button
                         onClick={() => {
                             setIsReturnJourney(false);
                             setRideType("oneway");
                             reset();
                         }}
-                        className={`px-6 py-3 rounded-lg ${!isReturnJourney ? "bg-white text-black" : "bg-gray-700 text-white"}`}
+                        className={`px-6 py-3 rounded-lg ${!isReturnJourney ? "bg-[#D8FF91] text-black" : "bg-[#e5e5e5] text-black"}`}
                     >
                         Trajet aller simple
                     </button>
@@ -79,18 +79,18 @@ const MainForm = () => {
                             setRideType("roundway")
                             reset();
                         }}
-                        className={`px-6 py-3 rounded-lg ${isReturnJourney ? "bg-white text-black" : "bg-gray-700 text-white"}`}
+                        className={`px-6 py-3 rounded-lg ${isReturnJourney ? "bg-[#D8FF91] text-black" : "bg-[#e5e5e5] text-black"}`}
                     >
-                        Trajet aller retour
+                        Trajets aller/retour
                     </button>
                 </div>
                 <form
                     onSubmit={handleSubmit(onSubmit)}
-                    className="bg-gray-800 rounded-2xl p-6"
+                    className="bg-[#e5e5e5] rounded-2xl p-6"
                 >
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
                         <div className="relative">
-                            <label className="text-white mb-2 block">Adresse de départ</label>
+                            <label className="mb-2 block">Adresse de départ</label>
                             <div className="relative">
                                 <MapPin
                                     className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -110,7 +110,7 @@ const MainForm = () => {
                             )}
                         </div>
                         <div>
-                            <label className="text-white mb-2 block">Adresse d'arrivée</label>
+                            <label className="mb-2 block">Adresse d'arrivée</label>
                             <div className="relative">
                                 <MapPin
                                     className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -130,7 +130,7 @@ const MainForm = () => {
                             )}
                         </div>
                         <div>
-                            <label className="text-white mb-2 block">Date du départ</label>
+                            <label className="mb-2 block">Date du départ</label>
                             <div className="relative">
                                 <Calendar
                                     className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -150,7 +150,7 @@ const MainForm = () => {
                         </div>
 
                         <div>
-                            <label className="text-white mb-2 block">Heure du départ</label>
+                            <label className="mb-2 block">Heure du départ</label>
                             <div className="relative">
                                 <Calendar
                                     className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -170,7 +170,7 @@ const MainForm = () => {
                         </div>
                         {isReturnJourney && (
                             <div>
-                                <label className="text-white mb-2 block">Date de retour </label>
+                                <label className="mb-2 block">Date de retour </label>
                                 <div className="relative">
                                     <Calendar
                                         className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"

@@ -3,13 +3,13 @@ import { useNavigate } from "react-router-dom";
 interface ServiceCardProps {
     title: string;
     image: string;
-    key: number;
+    index: number;
     id: string;
 }
 export const ServiceCard = ({
     title,
     image,
-    key,
+    index,
     id,
 }: ServiceCardProps) => {
     const navigate = useNavigate();
@@ -20,20 +20,28 @@ export const ServiceCard = ({
 
     return (
         <div
-            key={key}
-            className={`rounded-2xl overflow-hidden bg-white shadow-lg`}
+            key={index}
+            className={`
+          rounded-2xl overflow-hidden shadow-lg
+          ${index % 2 === 0 ? 'bg-white' : 'bg-black'}
+          w-full max-w-[330px]
+        `}
         >
             <div className="aspect-[4/3] relative">
                 <img src={image} alt="" className="w-full h-full object-cover" />
             </div>
             <div className="p-4">
                 <h3
-                    className={`text-lg font-medium mb-4 text-black`}
+                    className={`text-lg font-medium mb-4 text-center ${index % 2 === 0 ? 'text-black' : 'text-white'
+                        }`}
                 >
                     {title}
                 </h3>
                 <button
-                    className="w-full py-2 px-4 rounded-full flex items-center justify-center gap-2 text-sm border border-black hover:bg-[#D8FF91] hover:border-[#D8FF91]"
+                    className={`w-full py-2 px-4 rounded-full flex items-center justify-center gap-2 text-sm border ${index % 2 === 0
+                        ? 'text-black border-black hover:bg-[#D8FF91] hover:border-[#D8FF91] hover:text-black'
+                        : 'text-white border-white hover:bg-[#D8FF91] hover:border-[#D8FF91] hover:text-black'
+                        }`}
                     onClick={() => handleRedirect(id)}
                 >
                     Découvrir
