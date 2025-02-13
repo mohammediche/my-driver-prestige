@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { ChevronDown } from "lucide-react";
+import {ArrowRight, ChevronDown, Loader2} from "lucide-react";
 import FormModel from "@/components/formModel/FormModel";
 import { serviceFormSchema, type ServiceFormData, PopupFormData } from "@/lib/schema"
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -13,6 +13,7 @@ import API from "@/API";
 const CustomServiceForm = () => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [customServiceData, setCustomServiceData] = useState<ServiceFormData | null>(null);
     const { showPopup } = usePopup();
 
@@ -27,6 +28,7 @@ const CustomServiceForm = () => {
     };
 
     const handleCustomServiceSubmit = async (clientData: PopupFormData) => {
+        setIsSubmitting(true)
         const customServiceFormatedData = {
             destinationDetails: customServiceData,
             clientDetails: clientData
@@ -39,6 +41,7 @@ const CustomServiceForm = () => {
                         "Content-Type": "application/json",
                     }
                 })
+            setIsSubmitting(false)
             reset()
             setIsModalOpen(false)
             showPopup("success", "Votre demande a été envoyée avec succès!");
@@ -141,6 +144,7 @@ const CustomServiceForm = () => {
                 onClose={() => setIsModalOpen(false)}
                 onSubmit={handleCustomServiceSubmit}
                 isServiceForm={true}
+                isSubmitting={isSubmitting}
             />
         </div>
     );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { MapPin, Calendar, ArrowRight } from "lucide-react";
+import {MapPin, Calendar, ArrowRight, Loader2, BaggageClaimIcon, PersonStandingIcon, LuggageIcon} from "lucide-react";
 import { simpleJourneySchema, returnJourneySchema, type FormData, type PopupFormData } from '@/lib/schema'
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
@@ -12,7 +12,7 @@ import API from "@/API"
 
 
 const MainForm = () => {
-    const [isReturnJourney, setIsReturnJourney] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [rideType, setRideType] = useState("oneway");
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [rideData, setRideData] = useState<FormData | null>(null);
@@ -20,7 +20,7 @@ const MainForm = () => {
 
 
     const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
-        resolver: zodResolver(isReturnJourney ? returnJourneySchema : simpleJourneySchema),
+        resolver: zodResolver(rideType === "roundway" ? returnJourneySchema : simpleJourneySchema),
     });
 
 
@@ -30,6 +30,8 @@ const MainForm = () => {
     };
 
     const handleFormSubmit = async (clientData: PopupFormData) => {
+
+        setIsSubmitting(true)
         const rideFormatedData = {
             type: rideType,
             pickupLocation: rideData?.pickupLocation,
@@ -37,6 +39,9 @@ const MainForm = () => {
             pickupDate: rideData?.pickupDate,
             arrivalLocation: rideData?.arrivalLocation,
             returnDate: rideData?.returnDate,
+            returnPickupTime: rideData?.returnPickupTime,
+            passangersNumber: rideData?.passangersNumber,
+            luggageNumber: rideData?.luggageNumber,
             clientDetails: clientData
         }
         try {
@@ -45,6 +50,7 @@ const MainForm = () => {
                     "Content-Type": "application/json",
                 }
             })
+            setIsSubmitting(false)
             setIsModalOpen(false)
             reset()
             showPopup("success", "Votre demande a été envoyée avec succès!");
@@ -65,21 +71,19 @@ const MainForm = () => {
                 <div className="flex gap-2 mb-2">
                     <button
                         onClick={() => {
-                            setIsReturnJourney(false);
                             setRideType("oneway");
                             reset();
                         }}
-                        className={`px-6 py-3 rounded-lg ${!isReturnJourney ? "bg-[#D8FF91] text-black" : "bg-[#e5e5e5] text-black"}`}
+                        className={`px-6 py-3 rounded-lg ${rideType === "oneway" ? "bg-[#D8FF91]  text-black" : "bg-[#e5e5e5] text-black"}`}
                     >
                         Trajet aller simple
                     </button>
                     <button
                         onClick={() => {
-                            setIsReturnJourney(true);
                             setRideType("roundway")
                             reset();
                         }}
-                        className={`px-6 py-3 rounded-lg ${isReturnJourney ? "bg-[#D8FF91] text-black" : "bg-[#e5e5e5] text-black"}`}
+                        className={`px-6 py-3 rounded-lg ${rideType === "roundway" ? "bg-[#D8FF91] text-black" : "bg-[#e5e5e5] text-black"}`}
                     >
                         Trajets aller/retour
                     </button>
@@ -150,7 +154,8 @@ const MainForm = () => {
                         </div>
 
                         <div>
-                            <label className="mb-2 block">Heure du départ</label>
+                            <label className="mb-2 block">Heure du départ
+                                {rideType === "roundway" && ' aller' } </label>
                             <div className="relative">
                                 <Calendar
                                     className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -168,27 +173,103 @@ const MainForm = () => {
                                 </p>
                             )}
                         </div>
-                        {isReturnJourney && (
-                            <div>
-                                <label className="mb-2 block">Date de retour </label>
-                                <div className="relative">
-                                    <Calendar
+                        {rideType === "roundway" && (
+                            <>
+                                <div>
+                                    <label className="mb-2 block">Date de retour </label>
+                                    <div className="relative">
+                                        <Calendar
+                                            className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                                            size={20}
+                                        />
+                                        <input
+                                            {...register("returnDate")}
+                                            type="date"
+                                            className={`w-full pl-10 pr-4 py-2 rounded-lg bg-white ${errors.returnDate ? "border-2 border-red-500" : ""}`}
+                                        />
+                                    </div>
+                                    {errors.returnDate && (
+                                        <p className="text-red-500 text-sm mt-1">
+                                            {errors.returnDate.message}
+                                        </p>
+                                    )}
+                                </div>
+                                <div>
+                                    <label className="text-white mb-2 block">Heure du départ retour </label>
+                                    <div className="relative">
+                                        <Calendar
                                         className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
                                         size={20}
-                                    />
-                                    <input
-                                        {...register("returnDate")}
-                                        type="date"
-                                        className={`w-full pl-10 pr-4 py-2 rounded-lg bg-white ${errors.returnDate ? "border-2 border-red-500" : ""}`}
-                                    />
+                                        />
+                                        <input
+                                         {...register("returnPickupTime")}
+                                        type="time"
+                                        className={`w-full pl-10 pr-4 py-2 rounded-lg bg-white ${errors.returnPickupTime ? "border-2 border-red-500" : ""}`}
+                                        />
+                                    </div>
+                                        {errors.returnPickupTime && (
+                                        <p className="text-red-500 text-sm mt-1">
+                                        {errors.returnPickupTime.message}
+                                        </p> )}
                                 </div>
-                                {errors.returnDate && (
-                                    <p className="text-red-500 text-sm mt-1">
-                                        {errors.returnDate.message}
-                                    </p>
-                                )}
-                            </div>
+                            </>
                         )}
+                        <div>
+                            <label className="text-white mb-2 block">Nombre de passagers</label>
+                            <div className="relative">
+                                <PersonStandingIcon
+                                    className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                                    size={20}
+                                />
+                                <select
+                                    {...register("passangersNumber")}
+                                    className={`w-full pl-10 pr-4 py-2 rounded-lg bg-white ${errors.passangersNumber ? "border-2 border-red-500" : ""}`}
+                                    defaultValue=""
+                                >
+                                    <option value=""></option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                </select>
+                            </div>
+                            {errors.passangersNumber && (
+                                <p className="text-red-500 text-sm mt-1">
+                                    {errors.passangersNumber.message}
+                                </p>
+                            )}
+                        </div>
+                        <div>
+                            <label className="text-white mb-2 block">Nombre de bagages</label>
+                            <div className="relative">
+                                <LuggageIcon
+                                    className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                                    size={20}
+                                />
+                                <select
+                                    {...register("luggageNumber")}
+                                    className={`w-full pl-10 pr-4 py-2 rounded-lg bg-white ${errors.luggageNumber ? "border-2 border-red-500" : ""}`}
+                                    defaultValue=""
+                                >
+                                    <option value=""></option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                </select>
+                            </div>
+                            {errors.luggageNumber && (
+                                <p className="text-red-500 text-sm mt-1">
+                                    {errors.luggageNumber.message}
+                                </p>
+                            )}
+                        </div>
                     </div>
                     <div className="mt-6 flex justify-end">
                         <button
@@ -205,6 +286,9 @@ const MainForm = () => {
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
                 onSubmit={handleFormSubmit}
+                isSubmitting={isSubmitting}
+                isServiceForm={false}
+                rideType={rideType}
             />
         </div>
     );

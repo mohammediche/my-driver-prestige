@@ -4,10 +4,12 @@ import { driverFormSchema, type driverFormSchemaData } from "@/lib/schema";
 import axios from "axios";
 import { usePopup } from "@/components/context/PopupContext";
 import API from "@/API";
+import {Loader2} from "lucide-react";
 
 const DriverForm = () => {
 
     const { showPopup } = usePopup();
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const {
         register,
@@ -22,7 +24,7 @@ const DriverForm = () => {
     const cvFile = watch("cvFile");
 
     const onSubmit = async (data: driverFormSchemaData) => {
-
+        setIsSubmitting(true)
         const driverFormatedData = new FormData();
         driverFormatedData.append('fullName', data.fullName);
         driverFormatedData.append('email', data.email);
@@ -33,6 +35,7 @@ const DriverForm = () => {
         try {
             await axios.post(`${API.getBaseURL()}/driver/create`, driverFormatedData)
             reset()
+            setIsSubmitting(false)
             showPopup("success", "Votre demande a été envoyée avec succès!");
 
 
@@ -41,6 +44,7 @@ const DriverForm = () => {
                 "error",
                 error instanceof Error ? error.message : "Une erreur est survenue",
             );
+            setIsSubmitting(false)
             console.error("Error submitting form:", error);
         }
     };
@@ -105,6 +109,11 @@ const DriverForm = () => {
                             </div>
                         )}
                     </div>
+                    {errors.cvFile && (
+                        <span className="text-red-500 text-sm">
+                                {errors.cvFile.message}
+                            </span>
+                    )}
                     <div className="flex items-start gap-2">
                         <input type="checkbox" {...register("consent")} className="mt-1" />
                         <label className="text-sm text-gray-600">
@@ -117,11 +126,21 @@ const DriverForm = () => {
                             {errors.consent.message}
                         </span>
                     )}
+
                     <button
                         type="submit"
-                        className="w-full py-3 bg-[#E5FF7D] rounded-md hover:bg-[#d9ff5a] transition-colors"
+                        className={`w-full font-medium py-4 px-6 rounded-lg transition-all duration-200 flex items-center justify-center
+                         ${isSubmitting ? "bg-gray-600 text-gray-300 cursor-not-allowed" : "bg-[#d1ff1a] text-black hover:bg-[#b8e617]"}`}
                     >
-                        Envoyer ma candidature
+                        {isSubmitting ? (
+                            <>
+                                <Loader2 className="animate-spin mr-2" size={20} />
+                                En cours...
+                            </>
+                        ) : (
+                            " Envoyer ma candidature"
+                        )}
+
                     </button>
                 </form>
             </div>
