@@ -195,7 +195,7 @@ const MainForm = () => {
                                     )}
                                 </div>
                                 <div>
-                                    <label className="text-white mb-2 block">Heure du départ retour </label>
+                                    <label className="mb-2 block">Heure du départ retour </label>
                                     <div className="relative">
                                         <Calendar
                                         className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -215,7 +215,7 @@ const MainForm = () => {
                             </>
                         )}
                         <div>
-                            <label className="text-white mb-2 block">Nombre de passagers</label>
+                            <label className="mb-2 block">Nombre de passagers</label>
                             <div className="relative">
                                 <PersonStandingIcon
                                     className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -243,7 +243,7 @@ const MainForm = () => {
                             )}
                         </div>
                         <div>
-                            <label className="text-white mb-2 block">Nombre de bagages</label>
+                            <label className="mb-2 block">Nombre de bagages</label>
                             <div className="relative">
                                 <LuggageIcon
                                     className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
