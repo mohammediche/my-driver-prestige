@@ -1,24 +1,27 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, Loader2, X } from "lucide-react";
-import { popupFormSchema, type PopupFormData } from "@/lib/schema";
+import {simplePopupFormSchema,returnPopupFormSchema,servicePopupSchema, type PopupFormData } from "@/lib/schema";
 
 interface QuoteModalProps {
     isOpen: boolean;
     onClose: () => void;
     onSubmit: (data: PopupFormData) => Promise<void>;
     isServiceForm?: boolean;
-    rideType?: string;
+    isReturnJourney?: boolean;
     isSubmitting?: boolean;
 }
-const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm, rideType, isSubmitting }: QuoteModalProps) => {
+const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm, isReturnJourney, isSubmitting }: QuoteModalProps) => {
+
     const {
         register,
         handleSubmit,
         formState: { errors },
     } = useForm<PopupFormData>({
-        resolver: zodResolver(popupFormSchema),
+        resolver: zodResolver(  isServiceForm ? servicePopupSchema : isReturnJourney ? returnPopupFormSchema : simplePopupFormSchema),
     });
+
+
     if (!isOpen) return null;
     return (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -165,24 +168,39 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm, rideType, isSubmi
 
                         {!isServiceForm && (
                             <div>
-                                {rideType === "roundway" && (
+                                {isReturnJourney  ? (
                                     <>
                                         <h2 className="text-gray mb-2 ">le trajet retour :</h2>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                            <input
-                                                {...register("returnPickupLocation")}
-                                                type="text"
-                                                placeholder="Adresse de départ"
-                                                className="w-full p-3 border rounded-md" />
+                                            <div className="flex flex-col">
+                                                <input
+                                                    {...register("returnPickupLocation")}
+                                                    type="text"
+                                                    placeholder="Adresse de départ"
+                                                    className="w-full p-3 border rounded-md" />
+                                                {errors.returnPickupLocation && (
+                                                    <p className="text-red-500 text-sm mt-1">
+                                                        {errors.returnPickupLocation.message}
+                                                    </p>
+                                                )}
+                                            </div>
+                                            <div className="flex flex-col">
+                                                <input
+                                                    {...register("returnArrivalLocation")}
+                                                    type="text"
+                                                    placeholder="Adresse d'arrivée"
+                                                    className="w-full p-3 border rounded-md" />
+                                                {errors.returnArrivalLocation && (
+                                                    <p className="text-red-500 text-sm mt-1">
+                                                        {errors.returnArrivalLocation.message}
+                                                    </p>
+                                                )}
+                                            </div>
 
-                                            <input
-                                                {...register("returnArrivalLocation")}
-                                                type="text"
-                                                placeholder="Adresse d'arrivée"
-                                                className="w-full p-3 border rounded-md" />
+
                                         </div>
                                     </>
-                                )}
+                                ) : null }
 
                                 <textarea
                                     {...register("details")}

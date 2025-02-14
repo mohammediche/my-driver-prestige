@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import { useForm } from "react-hook-form";
 import { MapPin, Calendar, ArrowRight, PersonStandingIcon, LuggageIcon } from "lucide-react";
 import { simpleJourneySchema, returnJourneySchema, type FormData, type PopupFormData } from '@/lib/schema'
@@ -12,6 +12,7 @@ import API from "@/API"
 
 
 const MainForm = () => {
+    const [isReturnJourney, setIsReturnJourney] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [rideType, setRideType] = useState("oneway");
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -20,16 +21,22 @@ const MainForm = () => {
 
 
     const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
-        resolver: zodResolver(rideType === "roundway" ? returnJourneySchema : simpleJourneySchema),
+        resolver: zodResolver(isReturnJourney ? returnJourneySchema : simpleJourneySchema),
     });
+
+    useEffect(() => {
+        reset(); // Reset the form fields
+    }, [rideType, reset]);
 
 
     const onSubmit = async (data: FormData) => {
+        console.log('data',data)
         setRideData(data);
         setIsModalOpen(true);
     };
 
     const handleFormSubmit = async (clientData: PopupFormData) => {
+        console.log('clientData',clientData)
 
         setIsSubmitting(true)
         const rideFormatedData = {
@@ -39,7 +46,7 @@ const MainForm = () => {
             pickupDate: rideData?.pickupDate,
             arrivalLocation: rideData?.arrivalLocation,
             returnDate: rideData?.returnDate,
-            returnPickupTime: rideData?.returnPickupTime,
+            returnPickupTime: `${rideData?.pickupTime}:00`,
             passangersNumber: rideData?.passangersNumber,
             luggageNumber: rideData?.luggageNumber,
             clientDetails: clientData
@@ -71,8 +78,9 @@ const MainForm = () => {
                 <div className="flex gap-2 mb-2">
                     <button
                         onClick={() => {
+                            setIsReturnJourney(false);
                             setRideType("oneway");
-                            reset();
+
                         }}
                         className={`px-6 py-3 rounded-lg ${rideType === "oneway" ? "bg-[#D8FF91]  text-black" : "bg-[#e5e5e5] text-black"}`}
                     >
@@ -80,8 +88,9 @@ const MainForm = () => {
                     </button>
                     <button
                         onClick={() => {
+                            setIsReturnJourney(true);
                             setRideType("roundway")
-                            reset();
+
                         }}
                         className={`px-6 py-3 rounded-lg ${rideType === "roundway" ? "bg-[#D8FF91] text-black" : "bg-[#e5e5e5] text-black"}`}
                     >
@@ -173,7 +182,7 @@ const MainForm = () => {
                                 </p>
                             )}
                         </div>
-                        {rideType === "roundway" && (
+                        {isReturnJourney && (
                             <>
                                 <div>
                                     <label className="mb-2 block">Date de retour </label>
@@ -288,7 +297,7 @@ const MainForm = () => {
                 onSubmit={handleFormSubmit}
                 isSubmitting={isSubmitting}
                 isServiceForm={false}
-                rideType={rideType}
+                isReturnJourney={isReturnJourney}
             />
         </div>
     );

@@ -72,9 +72,22 @@ export const popupFormSchema = z.object({
         .min(10, "Le numéro de téléphone doit contenir au moins 10 chiffres"),
     email: z.string().email("Adresse e-mail invalide"),
     details: z.string().optional(),
-    returnPickupLocation: z.string().min(1, { message: 'L\'adresse de départ est requise' }),
-    returnArrivalLocation: z.string().min(1, { message: 'L\'adresse d\'arrivée est requise' }),
+
 
 
 });
-export type PopupFormData = z.infer<typeof popupFormSchema>;
+export const simplePopupFormSchema = popupFormSchema;
+export const returnPopupFormSchema = popupFormSchema.extend({
+    returnPickupLocation: z.string().min(1, { message: 'L\'adresse de départ est requise' }),
+    returnArrivalLocation: z.string().min(1, { message: 'L\'adresse d\'arrivée est requise' }),
+});
+export const servicePopupSchema = popupFormSchema.omit({
+    siegeBebe: true,
+    pancartePersonnalisee: true,
+    rehausseur: true,
+});
+export type simplePopupFormSchema = z.infer<typeof simplePopupFormSchema>;
+export type returnPopupFormSchema = z.infer<typeof returnPopupFormSchema>;
+export type servicePopupSchema = z.infer<typeof servicePopupSchema>;
+export type PopupFormData = simplePopupFormSchema & Partial<returnPopupFormSchema>;
+
