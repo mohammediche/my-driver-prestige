@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import {MapPin, Calendar, ArrowRight, Loader2, BaggageClaimIcon, PersonStandingIcon, LuggageIcon} from "lucide-react";
+import { MapPin, Calendar, ArrowRight, PersonStandingIcon, LuggageIcon } from "lucide-react";
 import { simpleJourneySchema, returnJourneySchema, type FormData, type PopupFormData } from '@/lib/schema'
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
@@ -155,7 +155,7 @@ const MainForm = () => {
 
                         <div>
                             <label className="mb-2 block">Heure du départ
-                                {rideType === "roundway" && ' aller' } </label>
+                                {rideType === "roundway" && ' aller'} </label>
                             <div className="relative">
                                 <Calendar
                                     className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
@@ -198,19 +198,19 @@ const MainForm = () => {
                                     <label className="mb-2 block">Heure du départ retour </label>
                                     <div className="relative">
                                         <Calendar
-                                        className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-                                        size={20}
+                                            className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                                            size={20}
                                         />
                                         <input
-                                         {...register("returnPickupTime")}
-                                        type="time"
-                                        className={`w-full pl-10 pr-4 py-2 rounded-lg bg-white ${errors.returnPickupTime ? "border-2 border-red-500" : ""}`}
+                                            {...register("returnPickupTime")}
+                                            type="time"
+                                            className={`w-full pl-10 pr-4 py-2 rounded-lg bg-white ${errors.returnPickupTime ? "border-2 border-red-500" : ""}`}
                                         />
                                     </div>
-                                        {errors.returnPickupTime && (
+                                    {errors.returnPickupTime && (
                                         <p className="text-red-500 text-sm mt-1">
-                                        {errors.returnPickupTime.message}
-                                        </p> )}
+                                            {errors.returnPickupTime.message}
+                                        </p>)}
                                 </div>
                             </>
                         )}

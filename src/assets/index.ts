@@ -1,5 +1,5 @@
 export { default as Logo } from "./images/logo-my-driver-prestige.svg";
-export { default as AilesLogo } from "./images/ailes-logo.svg";
+export { default as AilesLogo } from "./images/ailes-logo.png";
 export { default as BgHero } from "./images/bg-hero.png";
 export { default as About } from "./images/about.png";
 export { default as TrajetPerso } from "./images/trajet_personnalise.jpeg";
