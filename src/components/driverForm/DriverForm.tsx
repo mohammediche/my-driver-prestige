@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { driverFormSchema, type driverFormSchemaData } from "@/lib/schema";
 import axios from "axios";
 import { usePopup } from "@/components/context/PopupContext";
 import API from "@/API";
-import {Loader2} from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 const DriverForm = () => {
 
@@ -48,6 +49,7 @@ const DriverForm = () => {
             console.error("Error submitting form:", error);
         }
     };
+
     return (
         <main className="min-h-screen w-full bg-white p-4 md:p-8">
             <div className="max-w-3xl mx-auto">
@@ -111,8 +113,8 @@ const DriverForm = () => {
                     </div>
                     {errors.cvFile && (
                         <span className="text-red-500 text-sm">
-                                {errors.cvFile.message}
-                            </span>
+                            {typeof errors.cvFile?.message === 'string' && errors.cvFile.message}
+                        </span>
                     )}
                     <div className="flex items-start gap-2">
                         <input type="checkbox" {...register("consent")} className="mt-1" />

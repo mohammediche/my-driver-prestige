@@ -1,15 +1,14 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {ArrowRight, Loader2, MapPin, X} from "lucide-react";
+import { ArrowRight, Loader2, X } from "lucide-react";
 import { popupFormSchema, type PopupFormData } from "@/lib/schema";
-import React from "react";
 
 interface QuoteModalProps {
     isOpen: boolean;
     onClose: () => void;
     onSubmit: (data: PopupFormData) => Promise<void>;
     isServiceForm?: boolean;
-    rideType?:string;
+    rideType?: string;
     isSubmitting?: boolean;
 }
 const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm, rideType, isSubmitting }: QuoteModalProps) => {
@@ -168,20 +167,20 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm, rideType, isSubmi
                             <div>
                                 {rideType === "roundway" && (
                                     <>
-                                    <h2 className="text-gray mb-2 ">le trajet retour :</h2>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <h2 className="text-gray mb-2 ">le trajet retour :</h2>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <input
                                                 {...register("returnPickupLocation")}
                                                 type="text"
                                                 placeholder="Adresse de départ"
-                                                className="w-full p-3 border rounded-md"  />
+                                                className="w-full p-3 border rounded-md" />
 
                                             <input
                                                 {...register("returnArrivalLocation")}
                                                 type="text"
                                                 placeholder="Adresse d'arrivée"
-                                                className="w-full p-3 border rounded-md"  />
-                                    </div>
+                                                className="w-full p-3 border rounded-md" />
+                                        </div>
                                     </>
                                 )}
 
