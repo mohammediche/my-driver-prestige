@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { MapPin, Calendar, ArrowRight, PersonStandingIcon, LuggageIcon } from "lucide-react";
 import { simpleJourneySchema, returnJourneySchema, type FormData, type PopupFormData } from '@/lib/schema'
@@ -7,6 +7,7 @@ import axios from "axios";
 import FormModel from "@/components/formModel/FormModel";
 import { usePopup } from "@/components/context/PopupContext";
 import API from "@/API"
+import AddressSearch from "@/pages/Home/AddressSearch";
 
 
 
@@ -20,7 +21,7 @@ const MainForm = () => {
     const { showPopup } = usePopup();
 
 
-    const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
+    const { register, handleSubmit, reset, watch, setValue, formState: { errors } } = useForm<FormData>({
         resolver: zodResolver(isReturnJourney ? returnJourneySchema : simpleJourneySchema),
     });
 
@@ -30,13 +31,11 @@ const MainForm = () => {
 
 
     const onSubmit = async (data: FormData) => {
-        console.log('data',data)
         setRideData(data);
         setIsModalOpen(true);
     };
 
     const handleFormSubmit = async (clientData: PopupFormData) => {
-        console.log('clientData',clientData)
 
         setIsSubmitting(true)
         const rideFormatedData = {
@@ -109,11 +108,12 @@ const MainForm = () => {
                                     className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
                                     size={20}
                                 />
-                                <input
-                                    {...register("pickupLocation")}
-                                    type="text"
-                                    placeholder="Rechercher"
-                                    className={`w-full pl-10 pr-4 py-2 rounded-lg bg-white ${errors.pickupLocation ? "border-2 border-red-500" : ""}`}
+                                <AddressSearch
+                                    name="pickupLocation"
+                                    register={register}
+                                    error={errors.pickupLocation?.message}
+                                    watch={watch}
+                                    setValue={setValue}
                                 />
                             </div>
                             {errors.pickupLocation && (
@@ -129,11 +129,12 @@ const MainForm = () => {
                                     className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
                                     size={20}
                                 />
-                                <input
-                                    {...register("arrivalLocation")}
-                                    type="text"
-                                    placeholder="Rechercher"
-                                    className={`w-full pl-10 pr-4 py-2 rounded-lg bg-white ${errors.arrivalLocation ? "border-2 border-red-500" : ""}`}
+                                <AddressSearch
+                                    name="arrivalLocation"
+                                    register={register}
+                                    error={errors.arrivalLocation?.message}
+                                    watch={watch}
+                                    setValue={setValue}
                                 />
                             </div>
                             {errors.arrivalLocation && (

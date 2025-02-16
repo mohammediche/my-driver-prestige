@@ -1,7 +1,8 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, Loader2, X } from "lucide-react";
-import {simplePopupFormSchema,returnPopupFormSchema,servicePopupSchema, type PopupFormData } from "@/lib/schema";
+import { simplePopupFormSchema, returnPopupFormSchema, servicePopupSchema, type PopupFormData } from "@/lib/schema";
+import AddressSearch from "@/pages/Home/AddressSearch";
 
 interface QuoteModalProps {
     isOpen: boolean;
@@ -17,8 +18,10 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm, isReturnJourney, 
         register,
         handleSubmit,
         formState: { errors },
+        watch,
+        setValue,
     } = useForm<PopupFormData>({
-        resolver: zodResolver(  isServiceForm ? servicePopupSchema : isReturnJourney ? returnPopupFormSchema : simplePopupFormSchema),
+        resolver: zodResolver(isServiceForm ? servicePopupSchema : isReturnJourney ? returnPopupFormSchema : simplePopupFormSchema),
     });
 
 
@@ -168,16 +171,20 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm, isReturnJourney, 
 
                         {!isServiceForm && (
                             <div>
-                                {isReturnJourney  ? (
+                                {isReturnJourney ? (
                                     <>
                                         <h2 className="text-gray mb-2 ">le trajet retour :</h2>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <div className="flex flex-col">
-                                                <input
-                                                    {...register("returnPickupLocation")}
-                                                    type="text"
+                                                <AddressSearch
+                                                    name="returnPickupLocation"
+                                                    register={register}
+                                                    error={''}
                                                     placeholder="Adresse de départ"
-                                                    className="w-full p-3 border rounded-md" />
+                                                    className={"w-full p-3 border rounded-md"}
+                                                    watch={watch}
+                                                    setValue={setValue}
+                                                />
                                                 {errors.returnPickupLocation && (
                                                     <p className="text-red-500 text-sm mt-1">
                                                         {errors.returnPickupLocation.message}
@@ -185,11 +192,15 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm, isReturnJourney, 
                                                 )}
                                             </div>
                                             <div className="flex flex-col">
-                                                <input
-                                                    {...register("returnArrivalLocation")}
-                                                    type="text"
+                                                <AddressSearch
+                                                    name="returnArrivalLocation"
+                                                    register={register}
+                                                    error={''}
                                                     placeholder="Adresse d'arrivée"
-                                                    className="w-full p-3 border rounded-md" />
+                                                    className={"w-full p-3 border rounded-md"}
+                                                    watch={watch}
+                                                    setValue={setValue}
+                                                />
                                                 {errors.returnArrivalLocation && (
                                                     <p className="text-red-500 text-sm mt-1">
                                                         {errors.returnArrivalLocation.message}
@@ -200,7 +211,7 @@ const FormModel = ({ isOpen, onClose, onSubmit, isServiceForm, isReturnJourney, 
 
                                         </div>
                                     </>
-                                ) : null }
+                                ) : null}
 
                                 <textarea
                                     {...register("details")}
