@@ -4,11 +4,11 @@ import { ShakeHands } from "@/assets";
 interface PartnerLogoProps {
     url: string;
     alt: string;
-    key: number;
+    index: number;
 }
-export const PartnerLogo = ({ url, alt, key }: PartnerLogoProps) => {
+export const PartnerLogo = ({ url, alt, index }: PartnerLogoProps) => {
     return (
-        <div key={key} className="flex items-center justify-center p-4">
+        <div key={index} className="flex items-center justify-center p-4">
             <img
                 src={url}
                 alt={alt}
@@ -43,7 +43,7 @@ const PartnersBanner = () => {
                                 <PartnerLogo
                                     url={partner.logo}
                                     alt={partner.alt}
-                                    key={i}
+                                    index={i}
                                 />
                             )
                         })

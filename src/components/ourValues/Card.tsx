@@ -18,7 +18,7 @@ export const Card = ({
             {/* Div pour l'image de fond */}
             {index % 2 !== 0 && (
                 <div
-                    className="absolute inset-0 bg-center bg-no-repeat bg-cover opacity-5"
+                    className="absolute inset-0 bg-center bg-no-repeat bg-contain opacity-5 mt-6 bottom-[-30px]"
                     style={{ backgroundImage: `url(${AilesLogo})` }}
                 ></div>
             )}
