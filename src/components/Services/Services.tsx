@@ -16,6 +16,7 @@ export const Services = () => {
                         return (
                             <ServiceCard
                                 index={index}
+                                lastIndex={ServicesCards.length - 1}
                                 title={card.title}
                                 image={card.img}
                                 id={card.id}

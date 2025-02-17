@@ -61,7 +61,7 @@ export function Service() {
                         </ul>
                         <div className="py-4 md:py-8">
                             <h2 className="text-lg italic font-semibold mb-4">Service complémentaire</h2>
-                            <p className="text-base mb-8 text-gray-300 text-justify">
+                            <p className="text-base font-['Abhaya_Libre'] italic mb-8 text-gray-300 text-justify">
                                 Nous avons à cœur de collaborer avec des experts reconnus dans leur domaine afin de garantir
                                 un service d’exception à nos clients. C’est pourquoi nous sommes fiers de compter parmi nos
                                 partenaires <strong>Serenity Guard</strong>, une société spécialisée en protection rapprochée. Avec 25 ans

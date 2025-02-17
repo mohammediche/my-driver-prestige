@@ -65,9 +65,9 @@ const CustomServiceForm = () => {
                     >
                         <option value="">Sélectionner le service souhaité</option>
                         {
-                            ServicesCards.map((service) => {
+                            ServicesCards.map((service, i) => {
                                 return (
-                                    <option value={service.title}>{service.title}</option>
+                                    <option key={i} value={service.title}>{service.title}</option>
                                 )
                             })
                         }
