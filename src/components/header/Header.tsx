@@ -116,7 +116,7 @@ export const Header = () => {
                 </div>
               )}
               <DynamicLink
-                to="/chaffeur"
+                to="/chauffeur"
                 className="block px-3 py-2 text-white hover:text-[#D8FF91] rounded-md"
               >
                 Chauffeurs
