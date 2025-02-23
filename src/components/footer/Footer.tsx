@@ -105,34 +105,34 @@ export const Footer = () => {
                             />
                         </div>
                         <div className="flex gap-8 mb-6">
-                            <DynamicLink to="#" className="hover:text-[#D8FF91] transition-colors">
+                            <a href="#" className="hover:text-[#D8FF91] transition-colors">
                                 <img
                                     src={Facebook}
                                     alt="Visiter notre page Facebook"
                                     className="h-6"
                                 />
-                            </DynamicLink>
-                            <DynamicLink to="#" className="hover:text-[#D8FF91] transition-colors">
+                            </a>
+                            <a href="https://www.instagram.com/mydriverprestige?igsh=MWY5ejh3NDM3cnhkZA==&utm_source=ig_contact_invite" target="_blank" className="hover:text-[#D8FF91] transition-colors">
                                 <img
                                     src={Insta}
                                     alt="Visiter notre page Instagram"
                                     className="h-6"
                                 />
-                            </DynamicLink>
-                            <DynamicLink to="#" className="hover:text-[#D8FF91] transition-colors">
+                            </a>
+                            <a href="#" className="hover:text-[#D8FF91] transition-colors">
                                 <img
                                     src={Tiktok}
                                     alt="Visiter notre page Tiktok"
                                     className="h-6"
                                 />
-                            </DynamicLink>
-                            <DynamicLink to="#" className="hover:text-[#D8FF91] transition-colors">
+                            </a>
+                            <a href="#" className="hover:text-[#D8FF91] transition-colors">
                                 <img
                                     src={Snapchat}
                                     alt="Visiter notre page Snapchat"
                                     className="h-6"
                                 />
-                            </DynamicLink>
+                            </a>
                         </div>
                     </div>
                 </div>

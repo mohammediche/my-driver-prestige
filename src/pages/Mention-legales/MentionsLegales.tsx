@@ -26,9 +26,9 @@ export function MentionsLegales() {
                     <h2 className="text-xl font-semibold mb-4">2. Hébergement</h2>
                     <div className="space-y-2">
                         <p>Ce site est hébergé par :</p>
-                        <p>[Nom de l'hébergeur]</p>
-                        <p>[Adresse de l'hébergeur]</p>
-                        <p>Téléphone : [Numéro]</p>
+                        <p>CONTABO</p>
+                        <p>2 RUE TAUNUS 67630 LAUTERBOURG</p>
+                        <p>+49 89 3564717 70</p>
                     </div>
                 </section>
                 <section className="mb-8">
